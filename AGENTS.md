@@ -4,7 +4,7 @@ Lean 4 formalizations of interesting and exploratory questions.
 The Lean is mostly AI-generated, so most of the rules below are about what Lean cannot check.
 
 - Toolchain: Lean 4 (`lean-toolchain`), Lake, Mathlib (pinned in `lakefile.toml`).
-- Layout: library under `Ex/` (namespace `Ex`), root `Ex.lean`; executable root `Main.lean`.
+- Layout: library under `Ex/` (namespace `Ex`), entry point `Ex.lean`.
 - Scratch dir (relative to repo): `_t/` (git-ignored). Never edit `.lake/`.
 
 ## Commands
@@ -13,7 +13,6 @@ The Lean is mostly AI-generated, so most of the rules below are about what Lean 
 |---|---|
 | `lake exe cache get` | After cloning or changing the Mathlib pin. Never compile Mathlib from source. |
 | `lake build --wfail --iofail` | Before calling work done. Warnings fail the build, and `sorry` is a warning. |
-| `lake exe ex` | Only when `Main.lean` changed. |
 
 While iterating on a proof, use the Lean language server or
 run `lake lean Ex/SomeFile.lean` for per-file diagnostics.
@@ -49,7 +48,10 @@ Lean checks the proof. It does not check that a statement says what its name and
   Show the key steps and use automation where it clarifies routine goals.
 - **Layout.** Start with one file per argument.
   Split out shared models and self-contained arguments as needed.
-  Use `Ex/<Topic>.lean` as the entry point for a multi-file topic.
+  Use `<Name>.lean` to re-export the topics in a group, and `<Name>/Main.lean` for an exploration.
+  See the [README](README.md#layout) for the full directory template.
+- **Companions.** Put a short, plain-English `COMPANION.md` beside each exploration's `Main.lean`.
+  Cover that exploration's question and what its results show.
 
 See [Mathlib's documentation guide](https://mathlib.org/contribute/doc.html) and its
 [library style guide](https://mathlib.org/contribute/style.html#declaration-length).
@@ -68,8 +70,6 @@ See [Mathlib's documentation guide](https://mathlib.org/contribute/doc.html) and
 - Re-export topic entry points from `Ex.lean` with `public import`.
 - Use `public import` for re-exports and dependencies in public signatures.
   Use plain `import` for proof-only dependencies. Lake's `Ex.*` glob includes internal modules.
-- `Main.lean` imports nothing that depends on Mathlib.
-  Otherwise, the executable build would have to compile native code for all of it.
 
 ## Git and Communications
 
