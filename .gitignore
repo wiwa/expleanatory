@@ -1,0 +1,47 @@
+# AI scratch and coordination
+_t/
+.tmp/
+*.tmp.md
+*.local.md
+**/*.local
+**/*.local/
+.reviews/
+
+# Agent tool local state / local settings
+**/settings.local.json
+
+# Secrets / env
+.env
+.env.*
+.envrc
+.mise.local.toml
+
+# Editors / OS
+.vscode/
+.idea/
+*.iml
+*.swp
+.DS_Store
+
+# Common build outputs
+target/
+out/
+
+# Misc Tooling
+.bsp/
+*.mcp.json
+
+# Lean
+/.lake
+
+# Python
+__pycache__/
+.pytest_cache/
+.hypothesis/
+mutants/
+*.pyc
+.venv/
+
+# Scala
+.metals/
+

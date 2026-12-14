@@ -1,0 +1,7 @@
+# Codex only loads this once the project is trusted; untrusted projects skip it silently.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[analytics]
+enabled = false
+
