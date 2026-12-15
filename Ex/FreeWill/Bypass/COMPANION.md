@@ -2,13 +2,18 @@
 
 *Written by Codex (AI).*
 
-A verdict sets a switch, and the switch places an order. One model lets the person
-set the verdict directly. In the other, a relay supplies it. Pair the runs so the
-person and relay supply the same value, and you record the same verdict, switch position, and order.
+A verdict sets a switch that orders tea or coffee. Did you supply the verdict yourself,
+or did a device supply it for you?
 
-Now let an investigator force any of those three stages. The models still give the same records,
-since all the overrides act on the shared channel, downstream of the source.
-The investigator learns how the channel carries an input. Knowing whether the person
-can supply that input, or actually supplied it in a particular run, would take access
-to the source or an independent reason to credit it.
-[Lean statements](Main.lean) · [The modeled channel](Model.lean)
+Compare a run where you chose tea with one where the device picked tea for you.
+An investigator can override the verdict, the switch or the order.
+Each override gives the same record in both cases. All three interventions
+come after the point where the two explanations differ.
+Even knowing how the switch works leaves open whether you could operate it yourself.
+
+What if you could reject the device's suggestions and try again?
+With three independent fair draws, there's a one-in-eight chance the device says coffee
+three times. No strategy can order tea in that case. Taking the first offer of tea
+works in all the others.
+
+[Lean statements](Main.lean) · [Veto and retry](Feedback.lean) · [Best possible odds](FailureCount.lean)

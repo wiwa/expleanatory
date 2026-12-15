@@ -2,13 +2,18 @@
 
 *Written by Codex (AI).*
 
-In two toy models, a cue and a person's verdict always agree under ordinary conditions.
-The resulting order usually agrees too. In one model the order follows the verdict with
-a one-in-four chance of a flip. In the other it follows the cue with the same chance of a flip.
-Ordinary observations look identical.
+A screen suggests tea or coffee. You always agree with it.
+The machine orders the drink you picked three times out of four.
 
-Keep the cue fixed and impose the opposite verdict. In the first model the new order's
-chance goes from one in four to three in four. In the second it stays at one in four.
-A test like that needs a way to change the verdict while leaving the cue and the rest of the rule alone.
-It concerns what the verdict affects. Who formed the verdict is a separate question.
+Is the machine reading the screen or your verdict?
+Both explanations fit every ordinary observation.
+Now keep the screen on tea and force the verdict to coffee.
+
+* If the machine follows the verdict, the chance of coffee rises from 25% to 75%.
+* If it follows the screen, the chance stays at 25%.
+
+This works if the test changes only the verdict.
+Even in the first case the new verdict doesn't guarantee coffee,
+and we still haven't learned [who supplied it](../Bypass/COMPANION.md).
+
 [Lean statements](Main.lean) · [The two rules](Model.lean)

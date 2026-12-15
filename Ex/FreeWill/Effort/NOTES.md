@@ -4,20 +4,20 @@
 
 Suppose someone is deciding whether to keep a choice or delegate it.
 Keeping it would let them use what they know. Delegating might be fairer to someone else.
-They try to decide to keep it. If that effort fails, they plan to try to decide to delegate.
+They try to commit to keeping the decision. If that fails, they plan to try to commit to delegating.
 In this run the first effort succeeds and the intention to keep the choice forms.
 
-**Verdict.** An undetermined intention can be the genuine success of something the person was trying to do.
-That answers a blanket objection that a choice involving luck must be accidental.
-There is a further question about control of the contrast.
-The effort can genuinely produce this intention and improve its odds while leaving which intention succeeds
-open to variation that the effort does not control.
+The person's plan alone leaves the outcome open.
+Yet the intention that forms can be exactly the one they tried to form,
+and their effort can be necessary for it to form on that occasion.
+That gives a reply to the objection that any choice involving luck must be accidental.
+It leaves a further question. Who or what determined which effort succeeded?
 
 ## The strongest reply from successful effort
 
 Kane contrasts luck in succeeding with succeeding by accident.
-His cases of deliberate action under interference serve a purpose.
-An event can both depend on something the person does and fail to be guaranteed by it.
+In his examples of deliberate action under interference,
+success can depend on something the person does without being guaranteed by it.
 In a torn decision, both answers may serve ends the person is actually trying to realize.
 Kane locates the relevant indeterminacy in the conflict within the person's will.
 He argues for voluntary control over the choice of either option and treats the successful effort
@@ -49,7 +49,7 @@ Whenever an answer forms, the person attempted to form it.
 If we could remove the successful effort while keeping the modeled conditions and other effort policy fixed,
 that answer would fail to form. The intervention supplies a causal comparison.
 It need not be an option the person could themselves pick at this history.
-The second effort may never be attempted on the run where the first succeeds.
+The second effort is never attempted when the first succeeds.
 What we hold fixed across the successful runs is the plan, including what to try if the first effort fails.
 The same plan is compatible with both substantive answers, so it does not settle the contrast.
 [Sequential model and Lean proofs](Sequence.lean)
@@ -62,7 +62,7 @@ It would beg the question to infer that just from their being indeterministic.
 It would also beg the question to credit those conditions just because the resulting intention
 is one the person genuinely tried to form.
 
-## Genuine production can leave even the actual contrast open
+## Would the answer have changed without the effort?
 
 Assume the person tries to decide to delegate and that effort genuinely forms the intention in the actual run.
 A fallback can produce the same intention when the effort fails or is omitted.
@@ -92,10 +92,9 @@ These are different claims even with a truthful record of a deliberate effort su
 
 ## What this leaves to the defender and the skeptic
 
-A reasons-guided process may itself explain why I reached a particular verdict.
 Potter and Mitchell put the weighing and formation of reasons inside the choice process.
-For example, remembering an obligation may change how I weigh the options.
-My evaluation of that obligation can genuinely explain the choice even if its coming to mind depended on chance.
+Suppose remembering an obligation changes how someone weighs the options.
+Their assessment of that obligation can explain the choice even if it came to mind by chance.
 A fair test of their view should give the evaluation a causal role and start the comparison before deliberation.
 Our sequential model grants genuine production, but it does not model how a person weighs reasons.
 [Potter and Mitchell, §§4–6](https://link.springer.com/article/10.1007/s11229-026-05570-5)

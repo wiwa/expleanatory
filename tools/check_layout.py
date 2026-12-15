@@ -34,7 +34,7 @@ class Directory:
 @dataclass(frozen=True)
 class ProjectPaths:
     files: frozenset[str]
-    root_main: bool
+    root_exploration_files: tuple[str, ...]
     library: Directory | None
 
 
@@ -90,7 +90,7 @@ def walk_directory(root: Path, path: Path) -> Directory:
 def walk_project(root: Path) -> ProjectPaths:
     return ProjectPaths(
         frozenset(name for name in (README, LIBRARY_IMPORT) if (root / name).is_file()),
-        (root / MAIN).exists(),
+        tuple(name for name in EXPLORATION_FILES if (root / name).exists()),
         walk_directory(root, Path(LIBRARY)) if (root / LIBRARY).is_dir() else None,
     )
 
@@ -130,15 +130,27 @@ def reject_group_in_exploration(_parent: Directory, directory: Directory) -> Nev
     raise LayoutError(directory.path, "an exploration's follow-ups must be explorations")
 
 
+def topic_markers(parent: Directory, directory: Directory) -> tuple[bool, bool]:
+    # One marker identifies a topic even when its other required file is missing.
+    group = parent.contains(group_import_name(directory)) or directory.contains(README)
+    exploration = any(directory.contains(name) for name in EXPLORATION_FILES)
+    return group, exploration
+
+
+def check_support(directory: Directory) -> None:
+    # A topic needs an unbroken path of groups or explorations up to Ex/.
+    for child in directory.directories:
+        if any(topic_markers(directory, child)):
+            raise LayoutError(child.path, "topic inside a support directory")
+        check_support(child)
+
+
 def decode_topic[G: Group](
     parent: Directory,
     directory: Directory,
     decode_group: Callable[[Directory, Directory], G],
 ) -> G | Exploration | Support:
-    # One marker identifies a topic even when its other required file is missing.
-    group = parent.contains(group_import_name(directory)) or directory.contains(README)
-    exploration = any(directory.contains(name) for name in EXPLORATION_FILES)
-    match group, exploration:
+    match topic_markers(parent, directory):
         case True, False:
             return decode_group(parent, directory)
         case False, True:
@@ -146,6 +158,7 @@ def decode_topic[G: Group](
         case True, True:
             raise LayoutError(directory.path, "has both group and exploration entry files")
         case False, False:
+            check_support(directory)
             return Support(directory)
 
 
@@ -171,10 +184,15 @@ def decode_children[G: Group](
 def make_project(paths: ProjectPaths) -> Project:
     readme = require_file(Path(README), paths.files, "missing root file")
     import_file = require_file(Path(LIBRARY_IMPORT), paths.files, "missing root file")
-    if paths.root_main:
-        raise LayoutError(Path(MAIN), f"exploration entry files belong under {LIBRARY}/")
+    if paths.root_exploration_files:
+        entry = Path(paths.root_exploration_files[0])
+        raise LayoutError(entry, f"exploration entry files belong under {LIBRARY}/")
     if paths.library is None:
         raise LayoutError(Path(LIBRARY), "missing library directory")
+    for name in EXPLORATION_FILES:
+        if paths.library.contains(name):
+            entry = paths.library.path / name
+            raise LayoutError(entry, "exploration entry files belong in a topic directory")
 
     topics, support = decode_children(paths.library, (), make_group)
     for child in support:

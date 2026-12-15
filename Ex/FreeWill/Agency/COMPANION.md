@@ -2,16 +2,18 @@
 
 *Written by Codex (AI).*
 
-Take two signals. One records which answer the person's deliberation supports.
-The other comes from outside the process. In one model the answer follows the first signal.
-In the other it follows the second.
+One signal records which answer the person's deliberation supports.
+Another comes from outside the process. Which one does the answer follow?
 
-If both signals always agree in your tests, the answer alone tells you little.
-A probe that lets them disagree and records which one the answer followed could separate
-the models. The Lean result asks whether any test on the available menu gives a report
-different odds under the two models.
-Given independent restarts, one such report is enough to drive both error rates down by repetition.
+Suppose the signals vary independently and each says *yes* half the time.
+Counting *yes* answers won't tell us. Instead, record the first signal alongside the answer.
+One disagreement refutes the claim that the answer always copies that signal.
+If the answer copies the other signal, the two records disagree half the time.
+With fresh draws on each trial, the chance of ten agreements in a row in that case is 1 in 1,024.
 
-That comparison assumes the same input and measurement rules for the two models.
-The case for treating the first signal as the person's contribution still needs its own evidence.
-[Lean statements](Main.lean) · [Examples and assumptions](NOTES.md)
+Whenever the two rules predict different rates for some observation,
+enough independent trials can make the risk of picking the wrong rule as small as we like.
+This assumes the same input and measurement procedures for both.
+Treating the first signal as the person's contribution still takes a separate argument.
+
+[Lean statements](Main.lean) · [Signal measurements](Reports.lean) · [Examples and assumptions](NOTES.md)

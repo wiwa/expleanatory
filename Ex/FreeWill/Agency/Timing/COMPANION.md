@@ -2,14 +2,17 @@
 
 *Written by Codex (AI).*
 
-Two reasons favor handing a decision to someone else. In a toy model the first reason ready
-settles the decision. One process has readiness times of 1 and 2 ticks, another has 1 and 4.
-Both give the same reason and answer at tick 1. Delay the first reason by two ticks and
-one process settles at tick 2 for the second reason. The other settles at tick 3 for the first.
+Suppose two reasons favor handing a decision to someone else.
+Whichever is ready first settles it. The first reason wins at tick 1.
+Was the second ready at tick 2 or tick 4?
 
-In the model, enough selective delays and timing measurements give different predictions
-for any two different distributions of readiness times. The hard experimental assumption
-is that a delay affects just the reason you intended to slow down.
-Even with those probes, two models can agree on the timing and reports while assigning
-a tie-breaking input to different sources.
-[Lean statements](Main.lean) · [Worked examples](NOTES.md)
+Delay the first by two ticks. If the second was ready at tick 2, it wins.
+If it needed four ticks, the first still wins at tick 3.
+The answer stays the same either way. **When** you decided tells us which story fits.
+
+For any two different distributions of readiness times, there's a delay and a timing question
+that give different predictions. This assumes we can slow down just one reason
+without otherwise changing how the race starts.
+Even perfect knowledge of the timing can leave open what gave one reason a head start.
+
+[Lean statements](Main.lean) · [What would rule out the whole model?](NOTES.md#a-result-that-would-count-against-the-entire-family)

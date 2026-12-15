@@ -6,7 +6,11 @@ Suppose someone decides to let a coin break a tie.
 They might delegate on every replay of a tie and keep the choice whenever one option wins.
 Lean checks both comparisons in [`delegation_can_repeat`](Model.lean).
 
-The strong reading below [has a model](Main.lean) once the personal contribution is stipulated.
+The [offer from a colleague](COMPANION.md) shows how a decision could pass the strong test below.
+It treats the person's assessment as their contribution and an offer of help as an outside input.
+Lean checks that combination in [`exact_choice_example`](Main.lean).
+
+The test concerns who settled **which answer** the person gave.
 It fails if the past, laws and inputs outside the person's control fix either
 the decision or the person's contribution. To establish it for a person,
 show how their contribution and decision could change together with those inputs fixed,
@@ -24,12 +28,12 @@ Compare three facts across admissible continuations.
 |---|---|
 | D | The content of the decision, such as *keep* or *delegate*. |
 | A | The contribution attributed to the person in forming D. |
-| U | The remaining inputs to this selection, including any noise outside the person's control. |
+| U | Inputs the model puts outside the person's control. |
 
 Noise inside a brain can belong to U. A can describe an extended process of deliberation
 or a proposed exercise of the agent's power at the decision itself.
 A standing capacity already fixed in the common past cannot supply the required difference.
-O'Connor's discussion of forming an intention motivates the cutoff at D, even if execution fails.
+O'Connor's discussion of forming an intention motivates ending the model at D, even if execution fails.
 [O'Connor, “Why Agent Causation?”, pp. 143–145](https://toconnor.org/wp-content/uploads/2021/04/OConnor_WhyAgentCausation96.pdf#page=3)
 
 [`ExactChoice`](Main.lean) gives one reading of “I freely chose this answer” at the actual run.
@@ -54,8 +58,9 @@ Either pair of equal bits solves those circular equations.
 
 Now suppose one part, together with U, determines the actual A.
 Under `ExactChoice`, [follow the differing parts backwards](Main.lean) from that one.
-Some part receives a different input even though its immediate predecessors agree.
-The proof leaves its timing and ownership open. An omitted disturbance could explain the difference.
+Some part receives a different input even though its immediate predecessors give the same outputs.
+There may be several such parts. The proof leaves their timing and ownership open.
+An omitted disturbance could explain the difference.
 
 ## What licenses these definitions?
 
@@ -63,7 +68,8 @@ The proof leaves its timing and ownership open. An omitted disturbance could exp
 `Id` returns an answer, a predicate describes permissions, and a computation can read hidden state.
 Monad laws govern composition. One call needs an interpretation of its result.
 `Represents` checks that interpretation against the specified replay in both directions.
-The input suffices for exact permissions precisely when histories giving the same input allow the same decisions.
+If the result can be a set of permitted decisions, the input suffices exactly when
+histories giving the same input allow the same decisions.
 A private bit can defeat even this test. [Interface](Model.lean) · [Hidden state](Prediction.lean)
 
 In [Nahmias, Shepard and Reuter's first experiment](https://pubmed.ncbi.nlm.nih.gov/25195077/),
@@ -98,7 +104,9 @@ Two mechanisms agree for every input pair, yet the person's signal wins in one a
 | Limits of prediction | [Hossenfelder's program](https://backreaction.blogspot.com/2020/10/you-dont-have-free-will-but-dont-worry.html) contradicts an announced forecast. Even privately, every total computable forecaster over all program codes misses a constant-output program. [Lloyd](https://arxiv.org/pdf/1310.3225#page=9) uses computational limits to explain belief in freedom. [Announcement](Prediction.lean) · [Computation](Computation.lean) |
 
 [Hossenfelder, p. 8](https://arxiv.org/pdf/1202.0720#page=8) argues that a finite record cannot
-predict the next digit read backwards, even with the number known. The quantifier matters.
+predict the next digit read backwards, even with the number known.
+Her selector reads digit N − i on decision i. A fixed finite N gives only finitely many
+positions to read backwards from. We also test the idealization with no bound on the starting position.
 
 * **Unknown number.** Even knowing the position and every other digit of a transcendental decimal
   [leaves ten candidate answers](Unknown.lean). Each belongs to a different selector.
@@ -112,14 +120,14 @@ predict the next digit read backwards, even with the number known. The quantifie
 
 ## What would distinguish the explanations?
 
-Either side can make part of the test circular.
+Classifying information by the answer it produces makes part of the test circular.
 Add a copy of D to A and clause 2 always passes. Add it to U and clause 1 always fails.
 The first move cannot create the alternative clause 1 requires.
 The proof works for any information that singles out the actual answer.
 For every permitted answer with a replay alternative, we can construct two models.
 Within each history one gives all variation to A and the other to U.
 Both preserve the actual answer and every permission.
-[Symmetry](Main.lean) · [Construction](Source.lean) · [Information bound](Information.lean)
+[What a copy of D buys](Main.lean) · [Construction](Source.lean) · [Information bound](Information.lean)
 
 Let A and U be independent fair bits. Both were 1 and the observed answer was *yes*.
 One program copies A and the other copies U. Either gives *yes* half the time.
@@ -144,8 +152,13 @@ For example, suppose the actual setting always gives *no*.
 The only other setting gives *yes* half the time. Would switching have changed this decision?
 That depends on whether the actual U falls in the *yes* half.
 If lowering the same measured U always preserves a yes, the rates determine every response at this history.
-Adding even one inadmissible input pair can change the verdict.
-[Common order](Ordered.lean) · [Missing pair](Main.lean) · [Correlated inputs](Comparison.lean)
+[Common order](Ordered.lean)
+
+One missing pair can matter. Suppose A and U are bits and we admit every pair except (0, 1).
+The rules “copy A” and “say yes if either bit is 1” agree everywhere we can check.
+At (0, 0) both pass the test. Admit (0, 1) and the second rule fails clause 2.
+The same A now permits *yes* as well as *no*.
+[Missing pair](Main.lean) · [Correlated inputs](Comparison.lean)
 
 **Probability one can fall short of a guarantee.** Keep all input pairs admissible
 and use the same law for U under each setting of A. That law needs its own justification.

@@ -1,15 +1,17 @@
-# Trace back a difference in control
+# Where did control first make a difference?
 
 *Written by Codex (AI).*
 
-Take two ways a run could continue from the same history. In one, the recorded actions
-under the person's control guarantee one outcome. In the other, they guarantee a different one.
-Something in those controlled actions must differ. Suppose there is no endless chain of
-dependencies going backward. Then there's a stage where a controlled action differs even
-though none of its predecessors in the dependency order have a controlled difference.
+Consider two ways a decision could unfold from the same past.
+In one, the person sets a switch that guarantees tea. In the other, they set it for coffee.
+Grant that the person controls the switch. What explains the difference in what they do?
 
-If every such difference has to inherit an earlier controlled difference, the two guarantees
-cannot coexist under these assumptions. A theory that allows control to enter directly
-at that stage can challenge the inheritance rule. The result also leaves open whether
-an uncontrolled input differed earlier.
-[Lean statements](Main.lean)
+Trace the steps leading to that setting. If every backward chain ends,
+some controlled step differs even though all the earlier controlled steps it depends on agree.
+An uncontrolled signal could still have differed earlier.
+
+That rules out one explanation. If **every** difference under the person's control had to come
+from an earlier difference under their control, the two guarantees couldn't coexist.
+Someone who thinks control can start directly at a step can reject that requirement.
+
+[Lean statements](Main.lean) · [Switch examples](Examples.lean)

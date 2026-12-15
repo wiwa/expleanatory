@@ -3,17 +3,17 @@
 *Formalization and analysis by Codex (AI). The Peres checker, data, and certificate are adapted from Zayn Blore with attribution in the source files.*
 
 Conway and Kochen consider two separated experiments on twinned spin-1 particles.
-Alice chooses an orthogonal triple of axes. Bob chooses one axis.
+Alice measures squared spin along three mutually perpendicular axes. Bob measures it along one.
 Alice observes exactly one zero and two ones (SPIN), and the results agree on a matching axis (TWIN).
 MIN concerns which settings are available and how each reply depends on the distant choice.
 Here “free” concerns what earlier information can fix.
 [Conway–Kochen, *The Strong Free Will Theorem*, §§2–4](https://arxiv.org/pdf/0807.3286#page=4)
 
-The formalization proves the finite obstruction and two results about earlier information.
-The first uses a single jointly available pair of local histories.
-The second rules out determination of Alice's response in any boost under explicit
-assumptions about conditional possibilities and the content of her earlier data.
-The interpretation of MIN needed for each result is stated below.
+The formalization starts with a finite obstruction to local instruction sheets.
+There are two ways to apply it to earlier information.
+One asks whether both responses could be fixed by local histories and settings.
+The other asks whether Alice's response alone could be fixed in some frame of reference.
+Each needs an explicit interpretation of MIN.
 
 ## From SPIN and TWIN to a forbidden coloring
 
@@ -77,7 +77,7 @@ Use TWIN to obtain the forbidden coloring from those retained answers.
 The proof never assumes Bob is deterministic.
 [Proof using conditional possibilities](Support.lean)
 
-**A smaller condition on independence.** At a fixed background, suppose every matching
+**A weaker condition on independence.** At a fixed background, suppose every matching
 pair of settings occurs. Compare two setting pairs that each force a unique answer on
 the same wing. If its local setting is the same, require those forced answers to agree.
 Alice's determinism would fix an answer on every matching pair. TWIN would then fix
@@ -88,37 +88,44 @@ Preservation of all possible responses implies this condition.
 
 ## What the boosts give us
 
-The spacing of the experiments permits a boost in which Alice's response event precedes
-Bob's setting event and another in which Bob's response event precedes Alice's setting event.
+Changing to a frame moving at a constant velocity is a *boost*.
+Assume each lab's response is spacelike separated from the other lab's choice of setting.
+There is then a frame in which Alice responds before Bob chooses his setting
+and another in which Bob responds before Alice chooses hers.
 We prove both orders for spacelike separation using the time component of a boost,
 up to its positive scale factor. The recorded outcomes belong to the same runs in all boosts.
 [Spacetime order](Spacetime.lean)
 
-The order relation is a geometric fact.
-For the frame-relative argument we supply the following separate causal premise.
+The order relation is a geometric fact. We add a causal premise.
 If an earlier response has already occurred in a boost, changing the later remote setting
 preserves every possible value of that response at the same common background.
-The boosts supply the instances of this premise required by the one-particle proof.
-The boost in which someone claims that Alice's earlier data determine her response can be any boost.
-There is a second version using the smaller condition above and explicit coverage of the matches.
-It applies the two locality premises for forced values in the two working frame orders.
-[Frame-relative statement](Frames.lean)
+Each of the two frames lets us apply this premise in one direction.
+The frame in which someone claims determination can be different from both.
+A second proof uses the same two frame orders to compare only forced answers
+and assumes separately that all matching setting pairs are available.
 
-If the response were determined in that candidate boost, two runs at the common background
-would have to differ in their earlier data and their responses.
-They share a setting pair, which may differ from the actual run's settings.
-If the earlier data are fixed by the common background and settings, no such determination is possible.
-A finite ordered window of records has a first differing item for the witness pair.
+Suppose Alice's earlier data in some candidate frame determine her answer.
+The proof finds two runs with the same background and both settings in common,
+yet different answers. So **the earlier data must differ too**.
+The settings of those runs needn't be the ones used in the actual run.
+
+Both [frame results](Frames.lean) rule out determination given an extra assumption
+about what counts as earlier data. In the version using all possible responses,
+the background and settings must fix those data across all runs in each candidate frame.
+The version comparing forced answers only requires that agreement at the chosen background.
+
+If a finite ordered record determines Alice's answer, the two runs must first differ
+at some item in that record. A separate question concerns all such pairs of runs.
 Suppose some finite prefix resolves the answer for every comparison at that background
 where the two runs share a setting pair. There is a **least resolving prefix** for
 those comparisons. Two runs agree up to its last item and differ there and in the answer.
 [Difference before readout](Onset.lean)
 
-The distinction between the onset of a response and its readout matters here.
-A register can already contain the answer before the later detector record.
-That makes the readout a function of earlier information.
-The extra earlier information can still differ at fixed settings and background,
-and our example admits both that behavior and the conditional preservation premise.
+An example shows why we need to distinguish the onset of a response from its readout.
+In one reference frame Alice chooses her setting at time 0, a register stores her answer
+at time ½ and the detector displays it at time 1. The register determines the readout.
+Its contents can differ at fixed settings and background even when remote setting changes
+preserve every possible local answer.
 The schedule and the example's register have explicit spacetime positions.
 The type of earlier data carries no time coordinates of its own.
 The earliest resolving prefix gives an informational boundary in a supplied ordering.
@@ -140,7 +147,7 @@ of possible local responses conditional on the background.
 **Scope of the formal claim.** Both conditions above are explicit readings of the
 independence used in the one-particle argument.
 Conway and Kochen's appendix gives a functional reading of MIN in the presence
-of the functional hypothesis. Even using the smaller condition, we must say why that
+of the functional hypothesis. Even using the weaker condition, we must say why that
 reading applies to cells at the specified common background where Bob's value is
 forced by TWIN. The Lean result makes that application a premise.
 It also does not infer joint setting accessibility merely from the failure of

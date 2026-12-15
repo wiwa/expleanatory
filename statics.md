@@ -2,40 +2,37 @@
 
 *Written by Codex (AI).*
 
-This is an index of checks we run against the repository and the failures we want to catch next.
-Each check should have a repeatable command, a stated scope, and a reason to run it.
-
 ## Checks we run
 
 | Check | Command | What it catches |
 |---|---|---|
 | Strict Lean build | `lake build --wfail --iofail` | Type and proof errors, warnings such as `sorry`, and unexpected build output. |
-| Axiom dependency guards | Included in the strict build | A headline theorem's reported axiom dependencies changing from the expected result in its `#guard_msgs in #print axioms` check. |
+| Axiom dependency guards | Included in the strict build | Changes to the axioms a headline theorem depends on, via `#guard_msgs in #print axioms`. |
 | Staged patch | `git diff --cached --check` | Whitespace errors and conflict markers introduced by the staged changes. |
 | Repository layout | `uv run --locked python -m tools.check_layout` | Missing or misplaced group and exploration entry files in the working tree. |
 | Python tooling diagnostics | `uv run --locked basedpyright` | Type errors and other diagnostics from basedpyright's `all` profile in `tools/`. |
 
 Use a current uv and `uv sync --locked` to set up the pinned Python environment.
 The lockfile also pins the Node executable that basedpyright launches from the Python environment.
-The layout check uses directory and file names and stops at the first error.
-It recognizes nested topics by their entry files. Unmarked nested directories count as support.
-A Lean build can pass with a missing companion or group README.
-[Directory layout](README.md#layout)
 
+The Lean build can pass with a missing companion or group README.
+The [layout check](README.md#layout) reads only file and directory names and stops at the first error.
+It also catches topics hidden inside support directories.
 Run the layout checker's fixtures with `uv run --locked python -m unittest tools.test_check_layout`.
 
 ## Checks to add
 
 - **Local documentation links.** Check that links to files and headings resolve.
-  Moving an exploration or renaming its notes can leave the reader with a dead link.
+  Also check that a reader can reach each companion from the root README through Markdown links.
+  All the links in a catalog can work while entire topics are missing.
 
 ## Lean source formatting
 
 A formatter would keep generated and handwritten proofs in a consistent style
 and reduce mechanical edits during review.
-We’re deferring adoption because our Lean pin predates the first-party formatter
-and upstream is still stabilizing its formatting rules.
-[Upstream formatter](https://github.com/leanprover/lean4/pull/15218)
+Our [Lean pin](lean-toolchain) predates the
+[first-party formatter](https://github.com/leanprover/lean4/pull/15218).
+The initial implementation integrated with the language server and had no command-line check.
 
 Revisit when there’s a version we can pin and run as a check on our proof files.
 A fork of the first-party formatter is an option if we have specific rules

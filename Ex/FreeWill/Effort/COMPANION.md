@@ -2,14 +2,20 @@
 
 *Written by Codex (AI).*
 
-Suppose you try to settle a question yourself. If the effort fails, you try to decide
-to delegate. In one run your first effort succeeds and forms the intention to keep the choice.
-A change outside your control can make the same plan end in delegation instead.
-The model gives the successful effort a real role even though the plan leaves both answers open.
+You're torn about whether to delegate a decision. You know the subject well,
+but a colleague might be fairer. You try to commit to handling it yourself.
+If you remain undecided, you'll try to commit to handing it over.
 
-In a second model, making an effort increases the chance of delegation from one in four to three in four.
-There are two versions of the fallback. Both give the same experimental records, including who
-produced the answer. In one version, withdrawing the effort in the actual run would have changed
-the answer. In the other, the fallback would have supplied that same answer.
-The change in odds alone can't tell which case you were in.
+In this model, either intention can form under the same plan.
+Whichever one forms takes a genuine effort on your part.
+Conditions outside your control can still decide which effort succeeds.
+
+Now imagine a backup that can make you decide to delegate even if you don't try.
+In two versions of this example, trying raises the chance of delegation from 25% to 75%.
+Even the reports of **which route succeeded** have the same odds in both versions.
+
+This time your effort worked. Would you have decided differently without it?
+In one version, yes. In the other the backup would have given you the same answer.
+The experiment measures the change in odds but leaves that question open.
+
 [Lean statements](Main.lean) · [Notes](NOTES.md)

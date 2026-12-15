@@ -7,7 +7,7 @@ public import Mathlib.Data.Fintype.Prod
 /-!
 # Who supplied the information in this decision?
 
-Observe a single complete row, including the two source values and the decision.
+Observe both inputs and the decision together on one run.
 At every history also observe the full decision support and exact binary probabilities,
 averaging over independent uniform inputs. Switching which input the program reads can
 leave this entire record identical while reversing a required judgment about the source.

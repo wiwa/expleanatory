@@ -2,23 +2,44 @@
 
 *Written by Codex (AI).*
 
-Say you let a coin break a tie. By the time it lands, you've already decided to delegate.
-Who made that earlier decision? And if it genuinely came from your own deliberation,
-does that tell us whether you could have decided differently?
+Say you let a coin break a tie. By the time it lands, you've already decided to use it.
+What made that earlier decision yours?
 
-Those questions can come apart. The [Choice exploration](Choice/COMPANION.md) gives a precise test
-for one strong meaning of “it was up to me.” The [Effort exploration](Effort/COMPANION.md)
-gives a case where the person's effort really does form the intention, while conditions they
-couldn't control help decide which effort succeeds. This is one reason to distinguish
-who produced an intention from who settled which intention would form.
+Your own [effort](Effort/COMPANION.md) might have produced the intention
+even if something outside your control decided which effort succeeded.
+One stronger reading of [“it was up to me”](Choice/COMPANION.md) asks two things.
+Could you have decided differently with all outside inputs fixed?
+Did your actual contribution rule out every other answer?
 
-Even when two accounts disagree on the source, they can predict the same reports.
-[Agency](Agency/COMPANION.md) asks what a test would have to observe to distinguish them.
-[Evidence](Evidence/COMPANION.md) asks how much a result can favor one explanation once
-its predictions are on the table.
+The model gives an example that passes both tests. Applying them to a person
+would take [evidence about which inputs they controlled](Agency/NOTES.md#verdict-and-terms-for-reopening).
 
-Other explorations start with a menu of actions and ask what follows from it.
-The [lottery and switch](Control/COMPANION.md) can produce the same orders, but the switch gives
-the person a guarantee. The [untossed coin](Transfer/COMPANION.md) uses that distinction to test
-an inference about having “no choice about” a result.
-Lean lets these examples test the exact inference being made and show which assumptions it takes.
+## What would have to change?
+
+You can respond to reasons and still give the same answer on every
+[replay of one past](Replay/COMPANION.md).
+If a choice gets its freedom from an [earlier free choice](Authorship/COMPANION.md),
+where could that chain start?
+When can we trace two different outcomes back to a
+[first difference under the person's control](Settling/COMPANION.md)?
+
+## What could we find out?
+
+A [test of two competing signals](Agency/COMPANION.md) can reveal which one the answer followed.
+Even learning [how often each reason wins a race](Agency/Timing/COMPANION.md)
+can leave open who controlled the timing.
+If we disagree about [which inputs to credit to the person](Attribution/COMPANION.md),
+we can check how much turns on the disputed cases.
+
+What counts as [evidence](Evidence/COMPANION.md) depends on the predictions.
+How surprising is a [match with a predicted rate](Coincidence/COMPANION.md)?
+What if a rival can [revise its story after every test](Revision/COMPANION.md)?
+
+## What can an action guarantee?
+
+Compare a [lottery and a switch](Control/COMPANION.md) that can both order tea or coffee.
+Changing a [verdict](Deliberation/COMPANION.md) can raise the odds of coffee without guaranteeing it.
+Even a perfect record of how the verdict reached the switch can leave us unsure
+[who supplied it](Bypass/COMPANION.md).
+The [untossed coin](Transfer/COMPANION.md) tests two meanings of having “no choice”
+about an outcome.

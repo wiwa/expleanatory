@@ -2,11 +2,15 @@
 
 *Written by Codex (AI).*
 
-Suppose a policy chooses the first option when a cue is on and the second when it's off.
-The policy can respond to the cue and still give exactly one answer for every fully specified history.
-Changing the cue changes the history you're comparing.
+Suppose you always let a coin decide when you're torn and otherwise decide for yourself.
+Today you're torn, so you reach for the coin.
+If one option had looked better, you'd have kept the decision for yourself.
 
-The model rules out two possible answers at a single history when the rule gives exactly one.
-That matters to a claim that the person could have answered differently in precisely the same past.
-A claim about their ability to respond differently to different reasons asks for a different comparison.
-[Lean statements and example](Main.lean)
+What happens if we replay **the tie**? You reach for the coin every time.
+The rule settles your decision to toss it and says nothing about how it lands.
+
+So a rule can respond to a change in reasons and still give just one decision for each history.
+An argument from determinism against free will needs to explain why freedom requires
+another option with the whole history fixed.
+
+[Lean statements](Main.lean) · [Delegation example](../Choice/Model.lean)

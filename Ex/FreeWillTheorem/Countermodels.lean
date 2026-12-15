@@ -63,9 +63,9 @@ private theorem can_set_bob (ctx : Context) (w : Ray) (b : Bool) :
       simp [isZero]
   · exact ⟨⟨(ctx, w, 0, b), fun i hit => (incident ⟨i, hit⟩).elim⟩, rfl, rfl, rfl⟩
 
-/-- For the data used by the respective wings, both setting pairs are available
-with either datum on its own. The data values are also jointly attainable
-somewhere. No fixed pair works at every matching setting. -/
+/-- Every setting pair is available with either party's datum taken alone.
+Every pair of data values occurs somewhere, but no fixed pair of values
+works at every matching setting. -/
 public theorem separate_availability_without_joint :
     experiment.LocalAlice experiment.alice ∧ experiment.LocalBob experiment.bob ∧
       (∀ a ctx w, ∃ r : Run,

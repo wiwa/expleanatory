@@ -23,8 +23,11 @@ The modeler supplies the admissible runs and the distinction between the two kin
 
 ## Main statements
 
+* `exact_choice_example` gives a [case that passes](COMPANION.md). The actual contribution
+  guarantees the answer even though its alternative makes the opposite answer merely possible.
 * `ExactChoice.witness` extracts a comparison changing both the answer and the attributed input.
-  `ExactChoice.requires_new_input` traces the first input difference in a well-founded process.
+  `ExactChoice.requires_new_input` traces the change through a well-founded process
+  to a part whose local input differs even though its parents' values agree.
 * `assigning_resolving_information` tests a circular attribution. A copy of the answer would make
   either the guarantee or the failure of alternatives automatic, depending on where it was put.
 * `exact_choice_iff_trial` connects the definition to a table admitting every pair of inputs.

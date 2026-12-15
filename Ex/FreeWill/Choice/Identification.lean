@@ -7,8 +7,9 @@ import Mathlib.Logic.Equiv.Basic
 /-!
 # When exact resolution can be inferred from intervention rates
 
-We know the actual row and each source setting's binary decision frequencies over a
-finite uniform residual. The frequencies leave one freedom that matters for credit.
+We observe one cell of the response table, including both inputs and the decision.
+For each row (source setting) we also know the fraction of columns (equally likely
+residual values) giving `true`. The frequencies leave one question that matters for credit.
 Which residuals at the other settings would give the opposite decision?
 Permuting the residuals separately for each setting realizes the two bounds below.
 We allow all response tables consistent with the probe, imposing no shape restrictions.

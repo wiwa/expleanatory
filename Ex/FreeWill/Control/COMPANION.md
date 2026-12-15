@@ -2,12 +2,15 @@
 
 *Written by Codex (AI).*
 
-A button runs a lottery that could send either of two orders.
-A second setup includes the lottery and a switch for choosing which order to send.
-Both setups can send the same orders. With the switch, the person can guarantee either one.
+Push a button and a machine orders either tea or coffee at random.
+Now give the same machine a switch that lets you order either drink directly.
+The list of possible orders hasn't changed. What changed is what you can guarantee.
 
-Listing possible outcomes loses the link between each action and the outcomes it allows.
-That's the information needed to tell the lottery from the switch.
-The model takes the menu of actions as given. To use it for an argument about free choice,
-you'd still have to explain which actions the person can choose at the same past and laws.
-[Lean model and proof](Main.lean)
+To see the difference, list the possible orders **for each action**.
+The button allows both. Setting the switch to tea allows only tea.
+
+This argument grants you the use of the switch.
+It leaves open whether you could have made a different selection
+with the same past and the same laws of nature.
+
+[Lean model and proof](Main.lean) · [Who set the switch?](../Bypass/COMPANION.md)

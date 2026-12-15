@@ -2,14 +2,20 @@
 
 *Written by Codex (AI).*
 
-Suppose a speaker credits an assessment the person formed for reasons they understood
-but excludes a signal imposed by an outside device. A revised definition has to keep those judgments.
-It also has to treat two cases alike whenever its evidence for crediting them is identical.
+Suppose we agree to count a person's own assessment as theirs and exclude a signal
+imposed by a device that bypasses them. We're unsure about a third signal.
+Could that disagreement change who gets credit for a decision?
 
-Assume the examples are consistent with each other. For fixed comparisons, crediting more
-inputs can only help the particular claim tested here.
-So try both ends. If crediting everything compatible with the rejections still fails,
-no permitted revision works. If the required positive examples already suffice,
-every permitted revision works. Between those cases, it matters how the speaker treats
-the examples they haven't classified.
-[Lean statements](Main.lean)
+List what changes in each replay where the decision goes the other way.
+The [strong test](../Choice/COMPANION.md) asks two questions.
+Is there a reversal where **only** inputs we credit to the person change?
+Does **every** reversal involve at least one input we credit to them?
+
+With the replays fixed, counting more inputs as the person's can only help on both questions.
+So we can test the two extremes. If counting every disputed input still fails,
+no permitted revision works. If the cases we already accept suffice, every permitted revision works.
+In between, the classification matters.
+
+This assumes the agreed examples are consistent and a rule treats identical evidence alike.
+
+[Lean statements](Main.lean) · [A two-signal example](Examples.lean)

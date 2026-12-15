@@ -2,16 +2,20 @@
 
 *Written by Codex (AI).*
 
-You let a coin break a tie. By the time it lands, you've already decided to delegate.
-This model asks what made that earlier answer yours.
+If a colleague offers to take over a task and you think they'd do it better, you delegate.
+Otherwise you keep the task. This time they offer, but you think you'd do better.
 
-Take one strong reading. With the same past and the same inputs outside your control,
-you could have kept the decision. At the same time, what you actually contributed
-was enough to guarantee delegation even if outside inputs had varied.
-If the outside inputs themselves fixed the answer, the first condition fails.
-If an outside draw could have reversed the answer despite the very same contribution,
-the second fails.
+Replay from just before the offer and the assessment.
+On one strong reading, you settled the decision if both of these hold.
 
-This is a test of a particular meaning of control. To use it on a person's decision,
-we'd need to show which inputs really were theirs to change.
+1. With the same past and the same offer, you could have assessed the situation differently and decided to delegate.
+2. Given your actual assessment, you'd have kept the task whether or not they offered.
+
+Allow all four combinations of assessment and offer and the example passes.
+Your assessment guaranteed keeping the task.
+The opposite assessment alone wouldn't have guaranteed delegation.
+
+The model takes those possibilities for granted.
+For a real case we'd have to explain how the different assessment was within your control.
+
 [Lean statements](Main.lean) · [Design notes](NOTES.md)

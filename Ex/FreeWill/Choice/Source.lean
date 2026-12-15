@@ -23,7 +23,7 @@ universe u v w z
 
 variable {H : Type u} {A : Type v} {U : Type w} {D : Type z}
 
-/-- Preserve the actual row's history and decision, and reproduce the replay everywhere. -/
+/-- Preserve the actual history and decision, and reproduce the replay everywhere. -/
 @[expose] public def Matches (t : Trial H A U D) (replay : Replay H D) (h : H) (d : D) : Prop :=
   t.history = h ∧ t.actual = d ∧
     Represents replay id t.program (fun row result => ∃ inputs, result = row inputs)

@@ -3,12 +3,14 @@
 Exploratory Lean-verified ramblings.
 
 A personal collection of mostly AI-generated Lean 4 formalizations.
+Start with the [formalizations](#formalizations) below.
+Each exploration has a short English companion explaining the question,
+what the proof establishes and where the assumptions matter.
 
 ## Layout
 
-The Lean library lives under `Ex/`, with public imports in `Ex.lean`.
-A group explains why several questions belong together.
-An exploration asks one question and pairs its Lean results with a short English writeup.
+The Lean library lives under `Ex/`, with public imports in [`Ex.lean`](Ex.lean).
+A group brings related explorations together. An exploration can have follow-up questions of its own.
 
 ```text
 Project/
@@ -36,18 +38,24 @@ Exploration<Name>
 ```
 
 `?` means optional, `*` means zero or more, and `+` means one or more.
+Keep `Main.lean`, `COMPANION.md` and `NOTES.md` inside explorations.
+Inside a topic, a directory with no entry files of its own and no sibling import file
+counts as support. Support directories can nest, but they can't contain topics.
+For example, [`Peres/`](Ex/FreeWillTheorem/Peres/) holds the geometry
+and coloring proof used in the Free Will Theorem.
 
 ## Build
 
-Install [Lean with Elan](https://lean-lang.org/install/manual/). From the repository root, fetch the
-prebuilt Mathlib cache and run the strict build.
+Use Git 2.30 or newer for the [SHA-256 history](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories).
+Install [Lean with Elan](https://lean-lang.org/install/manual/).
+From the repository root, fetch the prebuilt Mathlib cache and run the strict build.
 
 ```sh
 lake exe cache get
 lake build --wfail --iofail
 ```
 
-[Static tooling](statics.md) documents the checks and their scope.
+See [static tooling](statics.md) for the checks and [AGENTS.md](AGENTS.md) for the proof conventions.
 
 ## License
 
@@ -56,4 +64,4 @@ lake build --wfail --iofail
 ## Formalizations
 
 - [Free will](Ex/FreeWill/README.md) explores what it would take for a decision or an outcome to be up to the person.
-- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md) explores whether earlier information can fix the results of two spin measurements.
+- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md) asks whether earlier information can fix the results of two separated measurements of squared spin.

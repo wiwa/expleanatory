@@ -4,7 +4,7 @@ public import Ex.FreeWillTheorem.Experiment
 public import Mathlib.Data.Fintype.Prod
 
 /-!
-# A stochastic law and its preassigned random bits
+# A stochastic law and its preassigned draws
 
 This is the third example of Goldstein, Tausk, Tumulka and Zanghì's
 [critique](https://arxiv.org/pdf/0905.4641#page=3).
@@ -72,8 +72,8 @@ theorem marginal_counts (ctx : Context) (w : Ray) (k : ZeroSlot) :
   · simp only [report, ite_eq_right matchExists]
     decide +kernel
 
-/-- Preassigning both draws preserves the records as a law. At fixed preassigned
-draws, Bob's function fails the deterministic locality needed by the no-go theorem. -/
+/-- Bob reports zero a third of the time at every setting pair. Even so, with both
+draws held fixed, changing Alice's setting can change Bob's answer. -/
 theorem prefilling_breaks_locality : ¬ prefilled.LocalBob (fun r => r.2.2) := by
   intro localBob
   let seed : Seed := (0, 0)

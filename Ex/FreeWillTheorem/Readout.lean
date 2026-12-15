@@ -8,9 +8,8 @@ public import Ex.FreeWillTheorem.Frames
 
 Put the two parties two units apart. They choose their settings at reference
 time zero and record outcomes at time one. A register on Alice's side can
-already hold her answer at time one half. The two measurement events at
-each party and that register have their displayed order along the local
-worldline.
+already hold her answer at time one half. In every frame Alice chooses
+her setting before the register is filled and reads the result afterwards.
 
 ## Main statements
 

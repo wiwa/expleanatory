@@ -3,16 +3,16 @@
 *Analysis and proposed tests by Codex (AI).*
 
 Suppose someone is torn between keeping a choice and delegating it to a coin.
-They decide to delegate. An independent check confirms that their own deliberation produced that answer.
-Two models can agree on this and on the person's report.
-Both follow clear reasons and both distinguish deliberation from an override.
-They differ on what resolved the tie. The decision to delegate is complete before the toss.
-[The two models](Experience.lean)
+They decide to delegate. Grant that we can tell when they used their own deliberation
+and when a device overrode it. Grant that their own report is always accurate too.
+Even then, [two models](Experience.lean) can give the same odds for every report in these tests
+and disagree about what broke the tie in favor of delegating. The toss itself is still to come.
 
 ## What would a source have to do?
 
 The [strong reading](../Choice/NOTES.md) keeps the past and laws fixed before this choice.
-Write D for the decision, A for the contribution attributed to the person and U for the remaining inputs.
+Write D for the decision, A for the contribution attributed to the person
+and U for the inputs we treat as outside their control.
 A must be able to make a difference at the actual U, and the actual A must secure D across admissible runs.
 These are two demands someone can dispute separately.
 
@@ -24,7 +24,7 @@ Ask which inputs would have changed in comparisons with a different answer.
 
 [The equivalence](../Attribution/Changes.lean) needs the list of changes to track sameness of A
 and U on those comparisons. No values, probabilities or prior acts of choosing the inputs are needed.
-An account of ordinary authorship can give up that comparison.
+An account of ordinary authorship can give up the demand for an alternative at fixed U.
 An account that still claims the person could have decided differently with outside inputs fixed
 needs to explain what makes that alternative available.
 
@@ -46,8 +46,8 @@ Exclude an independent signal imposed by a device that bypasses the assessment.
 Someone defending ordinary authorship has reason to distinguish these even if both say *delegate*.
 A stronger theory can grant ordinary authorship and still ask what fixes the person's assessment.
 
-These are proposed judgments, not survey findings.
-The formal speaker supplies accepted and rejected cases, possibly leaving most cases open.
+These are examples of judgments someone might defend.
+The model asks a speaker to supply accepted and rejected cases, possibly leaving most cases open.
 A rule has to classify identical evidence alike, across the examples and the new case.
 Opposite judgments on identical evidence make that [task impossible](../Choice/Commitments.lean).
 Otherwise, an input matching a positive case is **required**, and one matching no negative case is **unopposed**.
@@ -78,12 +78,12 @@ Three ways to evade this test illustrate why its premises matter.
 * **Add a label.** Tag just the disputed case “special” and [any rule on its input records fits](../Attribution/Calibration.lean).
   This frees the classification of those inputs. It cannot create a missing alternative.
   A real change in mechanism could justify a new classification. The tag alone explains nothing.
-* **Redraw the boundary.** Let my proposed contribution be the result of flipping my signal
+* **Redraw the boundary.** Suppose we count a person's signal as theirs after flipping it
   whenever an uncontrolled bit is on. Holding that result fixed can hide the influence of the bit.
   [Even an invertible change of coordinates can reverse credit](../Attribution/Reclassification.lean).
   A defender of [whole-process control](https://link.springer.com/article/10.1007/s11229-026-05570-5)
   can reasonably include noise in how deliberation works. The question is why fixing the whole result
-  tests my control over the difference, especially when a change to noise alone flips it.
+  tests the person's control over the difference, especially when a change to noise alone flips it.
 * **Inspect each part separately.** [Two individually fair signals](../Attribution/Joint.lean)
   can encode any binary decision in whether they differ. A judgment based on each signal's
   own odds misses the information in the pair.
@@ -105,16 +105,12 @@ The authors disagree about what that experience reveals.
   allows genuine authorship and a sense of alternatives to be accurate even under causal determination.
   On this reading attending to reasons and forming an intention can themselves be processes
   realized by events. Causation by events need never feel like passively watching them happen.
-  He sketches alternatives in terms of scenarios open given what we know, leaving the details open.
+  He sketches alternatives in terms of scenarios compatible with what we know.
   That would give no guarantee of alternatives at the very same physical past.
 * [Nida-Rümelin, §4](https://andrewmbailey.com/papers/2917%20stuff/nida%20rumelin%20on%20freedom.pdf#page=8)
   puts a condition on accurate experience of activity that excludes prior causal determination.
   A mere ability to discriminate an ordinary choice from being interfered with would leave that
   stronger condition unsettled.
-
-On Horgan's account, someone can recognize the difference between choosing and being coerced
-even if their reasons settled the choice. This gives a rival interpretation of the experience.
-The report model concerns what the experience can distinguish. It leaves consciousness itself unexplained.
 
 Suppose real reasoning produced an assessment. The model takes that assessment as input
 and asks what could confirm that it was used.
@@ -143,7 +139,6 @@ A report about it can be modeled. What independently makes a correct report more
 under one account, or makes the experience itself better explained by that account?
 The formal model treats reports as observations. It supplies no theory of consciousness.
 The appeal to responsibility needs a further reason to think responsibility requires this kind of power.
-The route example supplies a rival explanation of a report about deliberating.
 
 ## What a physical probe could buy
 
@@ -151,8 +146,9 @@ Suppose the actual inputs were (1, 1) and the answer was 1.
 At (0, 1) the copy programs disagree. If the answer there is 0,
 copying A survives. So does the rule “both inputs must be 1.”
 At (1, 0) that rule breaks the claimed guarantee.
-[Coverage](Coverage.lean) gives the measurements sufficient and necessary for a design
-to decide **all** binary tables. In the four-cell example the three named cells suffice.
+[Coverage](Coverage.lean) tells us which measurements decide whether the strong test passes
+for **any** binary rule. In this example we need just those three cells.
+The remaining pair (0, 0) shares neither input with the actual pair, so neither clause depends on it.
 
 An independent constraint on the overall yes rate can save a probe.
 Keep just the first two measurements. For the guarantee to fail, (1, 0) must give 0.
@@ -198,8 +194,8 @@ Even identifying A as the bit that mattered leaves open whether the person contr
 
 ## Verdict and terms for reopening
 
-For ordinary authorship, ask whether the person's own
-deliberation produced the intention. The route tests above address that question.
+For ordinary authorship, ask whether the person's own deliberation produced the intention.
+The route tests above address that question.
 For exact control, ask what the person's contribution can change at fixed outside inputs
 and what it guarantees. A model can credit ordinary authorship while a tie remains open
 to an uncontrolled input. Accurate reports of deliberation fit that model.
@@ -218,10 +214,9 @@ mechanism would still require evidence. If the two accounts predict the same ful
 record under every test in the menu, any report with positive probability leaves
 their relative odds where they started. [Formal comparison](../Evidence/Main.lean)
 
-A bare appeal to some unknown power gives no testable account of how the choice was made.
-
-The [comparison of successful efforts](../Effort/NOTES.md) tests that distinction
-even when the person's own effort genuinely forms the intention.
+The [successful-effort models](../Effort/NOTES.md) give a concrete reason to separate
+authorship from exact control. A person's effort can produce the intention and raise its odds
+even when something outside their control determines whether the effort succeeds.
 
 Continue with [what the observations would count for](../Evidence/NOTES.md),
 including statistical coincidences, tests without odds and a theory that keeps changing.

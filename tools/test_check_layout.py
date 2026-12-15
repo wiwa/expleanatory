@@ -42,6 +42,7 @@ def valid_tree() -> Generator[Path]:
             "Ex/Group/Topic/Main.lean",
             "Ex/Group/Topic/COMPANION.md",
             "Ex/Group/Support/Defs.lean",
+            "Ex/Group/Support/More/Helpers.lean",
             "Ex/Standalone/Main.lean",
             "Ex/Standalone/COMPANION.md",
         )
@@ -113,9 +114,12 @@ class LayoutTests(TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stderr.strip(), "Ex/Group/README.md: missing group entry")
 
-    def test_starter_files_do_not_fit_the_layout(self) -> None:
+    def test_misplaced_entry_files(self) -> None:
         for path, message in (
             ("Main.lean", "exploration entry files belong under Ex/"),
+            ("COMPANION.md", "exploration entry files belong under Ex/"),
+            ("Ex/COMPANION.md", "exploration entry files belong in a topic directory"),
+            ("Ex/NOTES.md", "exploration entry files belong in a topic directory"),
             ("Ex/Basic.lean", "group import file has no sibling directory"),
         ):
             with self.subTest(path=path), valid_tree() as root:
@@ -123,6 +127,21 @@ class LayoutTests(TestCase):
                 with self.assertRaises(LayoutError) as error:
                     _ = make_project(walk_project(root))
                 self.assertEqual(str(error.exception), f"{path}: {message}")
+
+    def test_support_cannot_hide_a_topic(self) -> None:
+        for files in (
+            ("Main.lean",),
+            ("Main.lean", "COMPANION.md"),
+            ("README.md",),
+        ):
+            with self.subTest(files=files), valid_tree() as root:
+                make_files(root, *(f"Ex/Group/Support/More/Hidden/{name}" for name in files))
+                with self.assertRaises(LayoutError) as error:
+                    _ = make_project(walk_project(root))
+                self.assertEqual(
+                    str(error.exception),
+                    "Ex/Group/Support/More/Hidden: topic inside a support directory",
+                )
 
     def test_group_and_exploration_markers_conflict(self) -> None:
         with valid_tree() as root:

@@ -113,11 +113,11 @@ there are enough comparable cases. His argument is about what would be surprisin
 challenges the expectation of a discrepancy. Free choice need not mean unbiased tie-breaking.
 Where the physical rate was estimated from the very choices under discussion, agreement can be built in.
 
-Here is my reconstruction. It requires an independent prediction for the relevant physical events
-and a justified link from those events to the decision being counted. For illustration,
-take 1,000 comparable decisions with independent answers conditional on one fixed rate.
+To test for a coincidence we need an independent prediction for the physical events
+and a justified link from those events to the decisions we count.
+Take 1,000 comparable decisions with independent answers conditional on one fixed rate.
 Specify in advance that the only report will be whether 270 through 370 answers inclusive were *yes*.
-These are hypothetical numbers. The sample size, reporting rule and rivals are mine.
+The sample size, reporting rule and rivals are hypothetical choices for this example.
 
 | Proposed law | Probability of this report saying “match” |
 |---|---:|
@@ -142,7 +142,7 @@ Lean checks the following comparisons.
   weight to a different fixed rate. Under these independent draws, the probability of the
   [whole sequence](../Coincidence/Exact.lean) is maximized at its observed proportion.
   Counting all its possible orderings multiplies both likelihoods by the same factor.
-  Fitting the rate afterward also maximizes it.
+  Choosing the observed proportion as the prediction after seeing the count would win by construction.
 
 Codex's assessment is that distinct causation alone gives no quantitative reason to expect divergence.
 The coincidence argument needs that additional premise. A defender who supplies a single matching version

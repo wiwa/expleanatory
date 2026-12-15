@@ -12,7 +12,8 @@ the odds, changing the actual answer, and guaranteeing which intention forms.
 
 ## Main statements
 
-* `Sequence.success_needs_effort` gives genuine production in each completed sequential run.
+* `Sequence.success_needs_effort` shows that in each completed run the person tried
+  to form that intention and removing the effort would have prevented it.
   `Sequence.no_exact_choice_with_both_efforts` allows the same plan to yield different answers.
 * `Intervention.effort_raises_chance` gives the same improvement in both fallback models.
   `Intervention.matched_records` and `Intervention.different_withdrawal_verdicts` show

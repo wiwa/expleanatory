@@ -2,13 +2,17 @@
 
 *Written by Codex (AI).*
 
-Take a benchmark that answers yes to every numbered question. A family of rivals allows
-any pattern of answers that eventually becomes all no. For any finite experiment, there is a
-version that says yes to the questions actually asked and switches to no beyond them.
-Any particular version can be caught by asking a large enough number.
+Number the questions. One theory always answers *yes*.
+A rival allows any pattern that eventually becomes all *no*.
+Pick a particular version of the rival and a high enough question number will catch it out.
 
-Asking follow-ups based on earlier answers gives no escape here. A rival matching the
-answers so far makes you ask the same follow-ups as the benchmark did.
-To rule out the whole family in one finite test, the questions along the benchmark's path
-have to expose every version somewhere.
-[Lean statements](Main.lean)
+Now try to rule out **every** version in one experiment.
+However many questions you ask, there's a version that says *yes* up through
+the largest number you asked and *no* from then on.
+It even leads you to ask the same follow-ups.
+
+The picture changes if the rival assigns probabilities to versions in advance.
+For any fixed set of weights, a finite test can make the chance of a match as small as you like.
+It only has to catch a finite set of versions carrying nearly all the weight.
+
+[Lean statements](Main.lean) · [Fixing the odds in advance](Prior.lean)
