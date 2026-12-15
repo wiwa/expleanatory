@@ -2,29 +2,26 @@ module
 
 public import Ex.FreeWillTheorem.ConstantBob
 public import Ex.FreeWillTheorem.Countermodels
-public import Ex.FreeWillTheorem.Histories.Main
-public import Ex.FreeWillTheorem.Onset
 public import Ex.FreeWillTheorem.Peres.Matching
 public import Ex.FreeWillTheorem.Readout
-public import Ex.FreeWillTheorem.Seeds
-public import Ex.FreeWillTheorem.TwoTriples
+public import Ex.FreeWillTheorem.Responses.Onset
+public import Ex.FreeWillTheorem.Responses.Seeds
+public import Ex.FreeWillTheorem.Responses.TwoTriples
 
 /-!
-# The Conway–Kochen Free Will experiment
+# Which responses can be fixed in advance?
 
-Conway and Kochen conclude from SPIN, TWIN and MIN that in any inertial frame,
-earlier events cannot determine the particle's response to Alice's triple.
-Here Lean checks the finite obstruction and gives a conditional reconstruction
-for Alice. It makes explicit which settings can occur at a common background,
-which forced answers must agree and what the proposed earlier record can distinguish.
+Alice can give an answer for a whole triple. Bob answers for one axis.
+No pair of local tables agrees on every shared axis in the Conway–Kochen experiment.
+To test a predictor for Alice alone, we specify which settings can occur
+at a common background and when forced answers have to agree across runs.
 
 The [companion](COMPANION.md) explains why ruling out two local tables
 leaves a question about Alice alone.
 The [proof comparison](NOTES.md#how-this-compares-to-the-published-strong-free-will-theorem)
 tracks the paper's inferences and the assumptions that still need justification.
-The [follow-up on histories](Histories/COMPANION.md) tests which facts
-an experimenter can keep fixed when changing a setting.
-We also ask when both answers can vary at the same pair of settings.
+The [history model](../Histories/Main.lean) tests which earlier facts
+can be held fixed when a setting changes.
 
 ## Main statements
 
@@ -72,10 +69,4 @@ run at the given settings and background gives that answer.
   `Experiment.no_determination_without_earlier_difference` applies this test
   in every frame. `Experiment.least_resolving_prefix` finds the first
   sufficient prefix of a discrete record when one exists.
-* The [history model](Histories/Main.lean) dates the facts themselves.
-  Suppose the strict past determines the readout. Under `History.TwoFrames`
-  and TWIN, `History.new_fact_or_excluded_ray` shows that a new fact must
-  distinguish the answers or the predictions must exclude a setting for Bob.
-  `History.predictive_data_exclude_ray` shows what the predictor's own
-  pre-choice data must reveal in the second case.
 -/

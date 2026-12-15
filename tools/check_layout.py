@@ -14,6 +14,7 @@ NOTES = "NOTES.md"
 LIBRARY = "Ex"
 LIBRARY_IMPORT = f"{LIBRARY}.lean"
 EXPLORATION_FILES = (MAIN, COMPANION, NOTES)
+MISPLACED_EXPLORATION = f"explorations belong inside a group under {LIBRARY}/"
 
 
 class LayoutError(ValueError):
@@ -71,7 +72,7 @@ type Topic = Group | Exploration
 class Project:
     readme: Path
     import_file: Path
-    topics: tuple[Topic, ...]
+    groups: tuple[Group, ...]
 
 
 def walk_directory(root: Path, path: Path) -> Directory:
@@ -97,6 +98,14 @@ def walk_project(root: Path) -> ProjectPaths:
 
 def group_import_name(directory: Directory) -> str:
     return f"{directory.path.name}.lean"
+
+
+def remaining_files(directory: Directory, reserved: tuple[str, ...] = ()) -> tuple[Path, ...]:
+    # A matching directory claims its sibling import. An unpaired Lean file
+    # can be support inside a topic, but is an error directly under Ex/.
+    imports = {group_import_name(child) for child in directory.directories}
+    names = directory.files.difference(reserved, imports)
+    return tuple(directory.path / name for name in sorted(names))
 
 
 def require_file(path: Path, files: frozenset[str], message: str) -> Path:
@@ -130,11 +139,14 @@ def reject_group_in_exploration(_parent: Directory, directory: Directory) -> Nev
     raise LayoutError(directory.path, "an exploration's follow-ups must be explorations")
 
 
+def exploration_entry(directory: Directory) -> str | None:
+    return next((name for name in EXPLORATION_FILES if directory.contains(name)), None)
+
+
 def topic_markers(parent: Directory, directory: Directory) -> tuple[bool, bool]:
     # One marker identifies a topic even when its other required file is missing.
     group = parent.contains(group_import_name(directory)) or directory.contains(README)
-    exploration = any(directory.contains(name) for name in EXPLORATION_FILES)
-    return group, exploration
+    return group, exploration_entry(directory) is not None
 
 
 def check_support(directory: Directory) -> None:
@@ -168,17 +180,19 @@ def decode_children[G: Group](
     decode_group: Callable[[Directory, Directory], G],
 ) -> tuple[tuple[G | Exploration, ...], tuple[Support, ...]]:
     children = tuple(decode_topic(directory, child, decode_group) for child in directory.directories)
-    import_names = {group_import_name(child) for child in directory.directories}
     return (
         tuple(child for child in children if not isinstance(child, Support)),
         (
             *(child for child in children if isinstance(child, Support)),
-            *(
-                Support(directory.path / name)
-                for name in sorted(directory.files.difference(reserved, import_names))
-            ),
+            *(Support(path) for path in remaining_files(directory, reserved)),
         ),
     )
+
+
+def make_top_level_group(library: Directory, directory: Directory) -> Group:
+    if (entry := exploration_entry(directory)) is not None:
+        raise LayoutError(directory.path / entry, f"only groups belong directly under {LIBRARY}/")
+    return make_group(library, directory)
 
 
 def make_project(paths: ProjectPaths) -> Project:
@@ -186,24 +200,18 @@ def make_project(paths: ProjectPaths) -> Project:
     import_file = require_file(Path(LIBRARY_IMPORT), paths.files, "missing root file")
     if paths.root_exploration_files:
         entry = Path(paths.root_exploration_files[0])
-        raise LayoutError(entry, f"exploration entry files belong under {LIBRARY}/")
-    if paths.library is None:
+        raise LayoutError(entry, MISPLACED_EXPLORATION)
+    library = paths.library
+    if library is None:
         raise LayoutError(Path(LIBRARY), "missing library directory")
-    for name in EXPLORATION_FILES:
-        if paths.library.contains(name):
-            entry = paths.library.path / name
-            raise LayoutError(entry, "exploration entry files belong in a topic directory")
+    if (entry := exploration_entry(library)) is not None:
+        raise LayoutError(library.path / entry, MISPLACED_EXPLORATION)
 
-    topics, support = decode_children(paths.library, (), make_group)
-    for child in support:
-        match child.entry:
-            case Directory(path=path):
-                raise LayoutError(path, "missing group or exploration entry files")
-            case Path() as path if path.suffix == ".lean":
-                raise LayoutError(path, "group import file has no sibling directory")
-            case Path():
-                pass
-    return Project(readme, import_file, topics)
+    groups = tuple(make_top_level_group(library, child) for child in library.directories)
+    for path in remaining_files(library):
+        if path.suffix == ".lean":
+            raise LayoutError(path, "group import file has no sibling directory")
+    return Project(readme, import_file, groups)
 
 
 def main() -> int:

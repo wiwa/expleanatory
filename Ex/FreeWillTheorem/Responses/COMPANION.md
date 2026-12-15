@@ -34,7 +34,7 @@ That's what “free” means here.
 Our reconstruction is incomplete. To get from the whole past to the sheets,
 we have to say which earlier facts stay fixed when a setting changes
 and when the particle's response begins.
-The [follow-up on histories](Histories/COMPANION.md) shows why both matter.
+The [history model](../Histories/COMPANION.md) shows why both matter.
 
 [The paper and the Lean proofs](NOTES.md) ·
 [Can both answers vary together?](NOTES.md#can-both-answers-vary-at-the-same-settings) ·

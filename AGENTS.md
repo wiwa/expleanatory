@@ -67,7 +67,8 @@ See [Mathlib's documentation guide](https://mathlib.org/contribute/doc.html) and
 ## Files
 
 - Start library files with `module`.
-- Re-export topic entry points from `Ex.lean` with `public import`.
+- Every directory directly under `Ex/` is a group.
+  Re-export each group from `Ex.lean` with `public import`.
 - Use `public import` for re-exports and dependencies in public signatures.
   Use plain `import` for proof-only dependencies. Lake's `Ex.*` glob includes internal modules.
 

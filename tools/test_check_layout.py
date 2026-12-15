@@ -43,8 +43,10 @@ def valid_tree() -> Generator[Path]:
             "Ex/Group/Topic/COMPANION.md",
             "Ex/Group/Support/Defs.lean",
             "Ex/Group/Support/More/Helpers.lean",
-            "Ex/Standalone/Main.lean",
-            "Ex/Standalone/COMPANION.md",
+            "Ex/Second.lean",
+            "Ex/Second/README.md",
+            "Ex/Second/Topic/Main.lean",
+            "Ex/Second/Topic/COMPANION.md",
         )
         yield root
 
@@ -62,6 +64,13 @@ def run_check(root: Path) -> subprocess.CompletedProcess[str]:
 
 
 class LayoutTests(TestCase):
+    def test_library_can_start_without_groups(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_files(root, "README.md", "Ex.lean")
+            (root / "Ex").mkdir()
+            self.assertEqual(make_project(walk_project(root)).groups, ())
+
     def test_complete_layout_passes_without_lean(self) -> None:
         with valid_tree() as root:
             result = run_check(root)
@@ -80,12 +89,12 @@ class LayoutTests(TestCase):
             paths = walk_project(root)
         project = make_project(paths)
         match project:
-            case Project(topics=(
+            case Project(groups=(
                 Group(
                     topics=(Exploration(notes=notes, topics=(Exploration(path=followup),)),),
                     support=(Support(Directory()), Support(Path() as shared)),
                 ),
-                Exploration(),
+                Group(topics=(Exploration(),)),
             )):
                 self.assertEqual(notes, Path("Ex/Group/Topic/NOTES.md"))
                 self.assertEqual(followup, Path("Ex/Group/Topic/Followup"))
@@ -98,13 +107,36 @@ class LayoutTests(TestCase):
             ("Ex/Group.lean", "missing group entry"),
             ("Ex/Group/README.md", "missing group entry"),
             ("Ex/Group/Topic/COMPANION.md", "missing exploration entry"),
-            ("Ex/Standalone/Main.lean", "missing exploration entry"),
+            ("Ex/Second/Topic/Main.lean", "missing exploration entry"),
+            ("Ex/Second.lean", "missing group entry"),
         ):
             with self.subTest(path=path), valid_tree() as root:
                 (root / path).unlink()
                 result = run_check(root)
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual(result.stderr.strip(), f"{path}: {message}")
+
+    def test_exploration_cannot_sit_directly_under_ex(self) -> None:
+        for directory, files in (
+            ("Standalone", ("Main.lean", "COMPANION.md")),
+            ("Standalone", ("NOTES.md",)),
+            ("Group", ("Main.lean",)),
+            ("Group", ("COMPANION.md",)),
+        ):
+            with self.subTest(directory=directory, files=files), valid_tree() as root:
+                make_files(root, *(f"Ex/{directory}/{name}" for name in files))
+                result = run_check(root)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(
+                    result.stderr.strip(), f"Ex/{directory}/{files[0]}: only groups belong directly under Ex/"
+                )
+
+    def test_support_cannot_sit_directly_under_ex(self) -> None:
+        with valid_tree() as root:
+            make_files(root, "Ex/Support/Helpers.lean")
+            result = run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr.strip(), "Ex/Support.lean: missing group entry")
 
     def test_reports_first_problem(self) -> None:
         with valid_tree() as root:
@@ -115,11 +147,12 @@ class LayoutTests(TestCase):
         self.assertEqual(result.stderr.strip(), "Ex/Group/README.md: missing group entry")
 
     def test_misplaced_entry_files(self) -> None:
+        misplaced = "explorations belong inside a group under Ex/"
         for path, message in (
-            ("Main.lean", "exploration entry files belong under Ex/"),
-            ("COMPANION.md", "exploration entry files belong under Ex/"),
-            ("Ex/COMPANION.md", "exploration entry files belong in a topic directory"),
-            ("Ex/NOTES.md", "exploration entry files belong in a topic directory"),
+            ("Main.lean", misplaced),
+            ("COMPANION.md", misplaced),
+            ("Ex/COMPANION.md", misplaced),
+            ("Ex/NOTES.md", misplaced),
             ("Ex/Basic.lean", "group import file has no sibling directory"),
         ):
             with self.subTest(path=path), valid_tree() as root:

@@ -17,7 +17,8 @@ The lockfile also pins the Node executable that basedpyright launches from the P
 
 The Lean build can pass with a missing companion or group README.
 The [layout check](README.md#layout) reads only file and directory names and stops at the first error.
-It also catches topics hidden inside support directories.
+It requires each directory directly under `Ex/` to be a group
+and catches topics hidden inside support directories.
 Run the layout checker's fixtures with `uv run --locked python -m unittest tools.test_check_layout`.
 
 ## Checks to add

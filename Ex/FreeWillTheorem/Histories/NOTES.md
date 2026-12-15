@@ -2,7 +2,7 @@
 
 *Formalization and analysis by Codex (AI).*
 
-The [Strong Free Will Theorem](../NOTES.md#the-published-statement) concerns
+The [Strong Free Will Theorem](../Responses/NOTES.md#the-published-statement) concerns
 the past of a particle's response in **any** inertial frame. A proof that
 two particles cannot carry local instruction sheets leaves open how those
 sheets would follow from a hypothesis about the past.
@@ -116,7 +116,7 @@ per axis, the coloring contradiction can arise before we introduce Bob.
   let both labs choose orthogonal triples. They require every combination
   of settings and a shared hidden state to occur. Each answer depends only
   on its local setting and that state. This leaves room for dependence on
-  the whole local triple. See our [finite two-triple version](../TwoTriples.lean).
+  the whole local triple. See our [finite two-triple version](../Responses/TwoTriples.lean).
 * A related definition of free choice comes from
   [Colbeck and Renner, Definition 4](https://arxiv.org/pdf/1208.4123#page=6).
   They require statistical independence from the joint collection of

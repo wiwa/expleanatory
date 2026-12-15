@@ -2,11 +2,11 @@
 module
 
 public import Ex.FreeWill
-public import Ex.FreeWillTheorem.Main
+public import Ex.FreeWillTheorem
 
 /-!
 # Expleanatory
 
-The library collects Lean models of exploratory questions. Each topic states the interpretation
-and assumptions of its results in its entry module.
+Each [group](README.md#formalizations) collects related questions.
+The explorations within it state their assumptions and main results in `Main.lean`.
 -/

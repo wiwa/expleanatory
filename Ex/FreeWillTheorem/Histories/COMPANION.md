@@ -5,7 +5,7 @@
 Suppose you knew everything that happened before Alice chose what to
 measure. Once she tells you her choice, could you predict the answer?
 
-In [the experiment](../COMPANION.md), Bob picks an axis. Alice picks three.
+In [the experiment](../Responses/COMPANION.md), Bob picks an axis. Alice picks three.
 She gets one zero and two ones. If Bob's axis is one of hers, they must
 agree on it. The labs are far enough apart that some observers put Bob's
 answer before Alice's choice.

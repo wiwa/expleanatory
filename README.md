@@ -9,15 +9,16 @@ Often the interesting part is what happens when you change one.
 
 ## Layout
 
-The Lean library lives under `Ex/`, with public imports in [`Ex.lean`](Ex.lean).
-A group brings related explorations together. An exploration can have follow-up questions of its own.
+The immediate subdirectories of `Ex/` are groups of related explorations.
+Start with the group's README.
+In Lean, use `import Ex.FreeWillTheorem` for one group or [`import Ex`](Ex.lean) for the whole library.
 
 ```text
 Project/
 ├── README.md         Project overview, build, license, then topic catalog
 ├── Ex.lean           Public imports for the library
 └── Ex/
-    └── Topic*
+    └── Group*
 
 Topic<Name> = Group<Name> | Exploration<Name>
 
@@ -65,7 +66,7 @@ See [static tooling](statics.md) for the checks and [AGENTS.md](AGENTS.md) for t
 
 - [Free will](Ex/FreeWill/README.md). If you decide to let a coin break a tie,
   what made the decision to use the coin yours?
-- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md).
+- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/README.md).
   If two experimenters can freely choose what to measure, can the past fix how a particle responds?
   Lean rules out a pair of fixed instruction sheets. Connecting that result to the whole past
   still takes additional assumptions.
