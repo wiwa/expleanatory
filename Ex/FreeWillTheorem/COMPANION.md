@@ -26,8 +26,9 @@ On each match her answer forces Bob's. If his forced answers agree across
 all triples containing the same axis, we can fill in his missing sheet too.
 
 Lean checks that contradiction. Applying it to the whole past takes more work.
-A detector could store the answer before displaying it, for instance.
-When did the particle's response begin?
+For example, changing Alice's setting might let us keep Bob's recorded
+answer or a distant fact in Alice's past. Can we keep both at once?
+The [follow-up on histories](Histories/COMPANION.md) tests that question.
 
 [The paper and the Lean proofs](NOTES.md) ·
 [Can both answers vary together?](NOTES.md#can-both-answers-vary-at-the-same-settings) ·

@@ -30,6 +30,8 @@ sense of freedom from prior determination for the choices of settings.
 **Status here.** Lean rules out a pair of local instruction sheets for the finite experiment.
 It also gives a [proof for Alice alone](#why-alice-needs-a-separate-argument)
 under explicit conditions on settings, responses and earlier records.
+The [follow-up on histories](Histories/COMPANION.md) derives several of
+those conditions for specific regions of spacetime and tests where they fail.
 We haven't shown that those conditions follow from the paper's assumptions
 as the authors intend them. This leaves the reconstruction incomplete.
 None of the examples below establishes a flaw in the published proof.
@@ -47,13 +49,13 @@ this reconstruction to the paper.
 | §2(i–ii) Use SPIN and TWIN. | **Modeled.** [`ZeroSlot`](Settings.lean) encodes Alice's unique zero. [`Twin`](Experiment.lean) requires agreement on every admitted match. |
 | [§2(iii)](https://arxiv.org/pdf/0807.3286#page=4) Use opposite time orders to motivate MIN. | **Checked.** [`spacelike_orders`](Spacetime.lean) gives the orders from the separations in [`Schedule`](Frames.lean). The claim about influence is a separate assumption. |
 | [§3, opening](https://arxiv.org/pdf/0807.3286#page=5) Suppose earlier properties determine both responses, possibly in different frames F and G. | **Modeled.** The [two-table proof](Experiment.lean) starts with local rules. Our [alternative proof for Alice](#why-alice-needs-a-separate-argument) tests one proposed record in one arbitrary frame. |
-| [§3(i)](https://arxiv.org/pdf/0807.3286#page=5) and [§4(i)](https://arxiv.org/pdf/0807.3286#page=7) If a free input influences a response, locate its onset. | **Outstanding.** [`least_resolving_prefix`](Onset.lean) gives a discrete boundary. Locating the start of the response in spacetime [requires more](#when-does-the-response-begin). |
-| [§3(ii), equation (⋆)](https://arxiv.org/pdf/0807.3286#page=6) Otherwise, separate the settings from the remaining information. | **Outstanding.** We supply a background. The [frame proof](Frames.lean) also needs a condition called `noExtra` on what a candidate record can distinguish. |
-| §3(ii) Use MIN to drop the remote setting from each response function. | **Modeled.** [`LocalAlice` and `LocalBob`](Experiment.lean) take the resulting dependence on local settings and named data as hypotheses. |
-| §3(ii) Fix data values α₀ and β₀ for the respective functions, then compare their entries by TWIN. | **Modeled.** [`JointAt`](Experiment.lean) requires one pair of values to be jointly available at every match. [Separate availability](#when-do-the-tables-exist) would not suffice. |
+| [§3(i)](https://arxiv.org/pdf/0807.3286#page=5) and [§4(i)](https://arxiv.org/pdf/0807.3286#page=7) If a free input influences a response, locate its onset. | **Checked for specified inputs.** [`free_input_boundary`](Histories/Inputs.lean) bounds their availability time. **Outstanding.** Identify the [physical onset](#when-does-the-response-begin) across frames. |
+| [§3(ii), equation (⋆)](https://arxiv.org/pdf/0807.3286#page=6) Otherwise, separate the settings from the remaining information. | **Outstanding.** [`dependence_after_substitution`](Histories/Predictions.lean) tests why listing values at different settings needn't give a response independent of the distant choice. |
+| §3(ii) Use MIN to drop the remote setting from each response function. | **Checked under assumptions.** [`parameter_independence`](Histories/Independence.lean) derives this for backgrounds at which changing either setting preserves the other answer. |
+| §3(ii) Fix data values α₀ and β₀ for the respective functions, then compare their entries by TWIN. | **Checked for a shared early record.** [`all_pairs`](Histories/Independence.lean) gives joint availability there. [Separate availability](#when-do-the-tables-exist) would not suffice. |
 | §3(ii) Obtain a forbidden coloring from the matching entries. | **Checked.** [`no_joint_locality`](Experiment.lean) builds the tables and derives their agreement. [`no_local_tables`](Tables.lean) rules them out. |
-| [§3, conclusion](https://arxiv.org/pdf/0807.3286#page=5) Rule out determination for Alice alone. | **Checked under assumptions.** [The proof for Alice](Frames.lean) tests records that agree on runs with the same background and matching settings. |
-| [Appendix (ii)](https://arxiv.org/pdf/0807.3286#page=10) Apply MIN to a hypothetical response function. | **Outstanding.** Our proof uses [`LocalOnForcedMatches`](Cells.lean) even when Alice's answer and TWIN force Bob's answer without a global rule for Bob. We have yet to justify that use of MIN. |
+| [§3, conclusion](https://arxiv.org/pdf/0807.3286#page=5) Rule out determination for Alice alone. | **Checked under assumptions.** [The first proof](Frames.lean) tests records that agree on runs with the same background and matching settings. [The follow-up](Histories/Earlier.lean) gives necessary conditions for a predictor from the strict past of a readout. |
+| [Appendix (ii)](https://arxiv.org/pdf/0807.3286#page=10) Apply MIN to a hypothetical response function. | **Outstanding.** Does MIN license comparisons across [forced answers](Cells.lean) or across a [whole set of predictions](Histories/NOTES.md#which-use-of-min-would-suffice)? |
 
 ## Why Alice needs a separate argument
 
@@ -98,6 +100,14 @@ Put the entire earlier record into the background and step 4 is automatic,
 but can the settings still vary as step 1 requires? Leave information out
 and we have to explain why it couldn't distinguish the two runs.
 The [register example](#when-does-the-response-begin) shows why that matters.
+
+The [history model](Histories/NOTES.md#changing-one-setting) takes a different
+route. A single change of Alice's setting can be required to preserve her
+past in F and her past in a frame where Bob has already answered.
+Then Bob's answer can be held fixed directly. Even a predictor for Alice
+alone needs [data that exclude a possible Bob setting](Histories/NOTES.md#what-a-prediction-reveals)
+if it uses only her pre-choice record and her triple. That setting can
+still occur with Alice's actual triple and answer.
 
 ## From SPIN and TWIN to a forbidden coloring
 
@@ -257,7 +267,8 @@ are available. They count the response as having begun by that time.
 near the experiment. In the other branch, §3(ii), the authors suppose no such
 free inputs influence either response.
 
-In Lean the proposed earlier record carries no time coordinates of its own.
+In the [first model](Frames.lean) the proposed earlier record carries no
+time coordinates of its own.
 Assume TWIN and preservation of each lab's possible answers as the remote
 setting changes at a fixed, attained background. For an ordered record we can ask
 two more limited questions.
@@ -272,6 +283,12 @@ two more limited questions.
   and in the answer.
 
 Neither index supplies a spacetime location or a continuous onset time.
+
+The [follow-up](Histories/NOTES.md#when-does-the-response-begin) assigns
+sites and times to the readings. It separates the time when all proposed
+free inputs are available from the first time the record settles the
+answer. A [detector with a variable write time](Histories/Limit.lean)
+shows that the strict past can suffice even when no earlier deadline works.
 
 ## Related questions
 

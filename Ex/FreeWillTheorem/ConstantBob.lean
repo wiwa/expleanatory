@@ -44,7 +44,7 @@ means that Bob's squared spin is one. -/
 variable {preferThird : Prop}
 
 /-- Only one slot can match Bob, so even excluding one more slot leaves a choice. -/
-private lemma another_slot (ctx : Context) (w : Ray) (z : ZeroSlot) :
+public lemma another_slot (ctx : Context) (w : Ray) (z : ZeroSlot) :
     ∃ a, a ≠ z ∧ slot ctx a ≠ some w := by
   have two : ∀ k : ZeroSlot, ∃ i j : ZeroSlot, i ≠ k ∧ j ≠ k ∧ i ≠ j := by decide
   obtain ⟨i, j, hi, hj, ne⟩ := two z
@@ -178,5 +178,13 @@ info: 'Ex.FreeWillTheorem.ConstantBob.two_forced_matches' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms two_forced_matches
+
+/--
+info: 'Ex.FreeWillTheorem.ConstantBob.another_slot'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms another_slot
 
 end Ex.FreeWillTheorem.ConstantBob

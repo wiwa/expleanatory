@@ -46,12 +46,14 @@ public abbrev Run := {r : Record // TwinAt r.1 r.2.1 r.2.2.1 r.2.2.2}
 /-- SPIN is encoded by the output type. TWIN is part of the run type. -/
 public theorem twin : experiment.Twin := fun r => r.property
 
-private theorem can_set_alice (ctx : Context) (w : Ray) (a : ZeroSlot) :
+/-- TWIN can constrain Bob once Alice's zero is given, but never excludes that zero. -/
+public theorem can_set_alice (ctx : Context) (w : Ray) (a : ZeroSlot) :
     ∃ r : Run, experiment.context r = ctx ∧ experiment.ray r = w ∧ experiment.alice r = a := by
   obtain ⟨b, hb⟩ := context_dependent_tables (fun _ => a)
   exact ⟨⟨(ctx, w, a, b ctx w), hb ctx w⟩, rfl, rfl, rfl⟩
 
-private theorem can_set_bob (ctx : Context) (w : Ray) (b : Bool) :
+/-- At a match Alice can put her zero on the shared axis or on a different one. -/
+public theorem can_set_bob (ctx : Context) (w : Ray) (b : Bool) :
     ∃ r : Run, experiment.context r = ctx ∧ experiment.ray r = w ∧ experiment.bob r = b := by
   classical
   by_cases incident : Incident ctx w
@@ -68,6 +70,18 @@ private theorem can_set_bob (ctx : Context) (w : Ray) (b : Bool) :
       rw [match_unique ctx i index w matchAt hit]
       simp [isZero]
   · exact ⟨⟨(ctx, w, 0, b), fun i hit => (incident ⟨i, hit⟩).elim⟩, rfl, rfl, rfl⟩
+
+/-- Bob gets one on the first axis. The other two axes can exchange
+Alice's zero without changing either setting or Bob's answer. -/
+public theorem two_readouts :
+    ∃ r s, experiment.context r = experiment.context s ∧ experiment.ray r = experiment.ray s ∧
+      experiment.bob r = experiment.bob s ∧ experiment.alice r ≠ experiment.alice s := by
+  let ctx : Context := .inl ⟨0, by decide⟩
+  have ok : ∀ z : ZeroSlot, z ≠ 0 → TwinAt ctx 0 z false := by
+    unfold TwinAt
+    decide +kernel
+  exact ⟨⟨(ctx, 0, 1, false), ok 1 (by decide)⟩, ⟨(ctx, 0, 2, false), ok 2 (by decide)⟩,
+    rfl, rfl, rfl, (by decide : (1 : ZeroSlot) ≠ 2)⟩
 
 /-- Every setting pair is available with either party's datum taken alone.
 Every pair of data values occurs somewhere, but no fixed pair of values
@@ -202,5 +216,29 @@ depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms pooled_support_does_not_fix_the_conditional_support
+
+/--
+info: 'Ex.FreeWillTheorem.Countermodels.can_set_alice'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms can_set_alice
+
+/--
+info: 'Ex.FreeWillTheorem.Countermodels.can_set_bob'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms can_set_bob
+
+/--
+info: 'Ex.FreeWillTheorem.Countermodels.two_readouts'
+depends on axioms:
+[propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms two_readouts
 
 end Ex.FreeWillTheorem.Countermodels

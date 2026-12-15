@@ -2,6 +2,7 @@ module
 
 public import Ex.FreeWillTheorem.ConstantBob
 public import Ex.FreeWillTheorem.Countermodels
+public import Ex.FreeWillTheorem.Histories.Main
 public import Ex.FreeWillTheorem.Onset
 public import Ex.FreeWillTheorem.Peres.Matching
 public import Ex.FreeWillTheorem.Readout
@@ -21,6 +22,8 @@ The [companion](COMPANION.md) explains why ruling out two local tables
 leaves a question about Alice alone.
 The [proof comparison](NOTES.md#how-this-compares-to-the-published-strong-free-will-theorem)
 tracks the paper's inferences and the assumptions that still need justification.
+The [follow-up on histories](Histories/COMPANION.md) tests which facts
+an experimenter can keep fixed when changing a setting.
 We also ask when both answers can vary at the same pair of settings.
 
 ## Main statements
@@ -32,6 +35,10 @@ We also ask when both answers can vary at the same pair of settings.
   `Ex.FreeWillTheorem.Experiment.no_joint_locality` derives the contradiction
   at a fixed pair of earlier data.
   `Ex.FreeWillTheorem.no_two_triple_model` handles two triple measurements.
+* `Ex.FreeWillTheorem.History.new_fact_or_excluded_ray` gives two possible
+  costs of predicting a readout from its strict past under a joint change
+  condition. `Ex.FreeWillTheorem.History.predictive_data_exclude_ray` tests
+  how much a predictor's inputs reveal about Bob's choice.
 * `Ex.FreeWillTheorem.Experiment.both_vary_on_a_match` finds two runs where
   both answers change on the same shared axis, assuming remote changes preserve
   the possible answers at each lab.

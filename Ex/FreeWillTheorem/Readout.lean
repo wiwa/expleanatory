@@ -13,6 +13,7 @@ her setting before the register is filled and reads the result afterwards.
 
 ## Main statements
 
+* `settings_before_readouts` orders each lab's two events in every frame.
 * `register_earlier` verifies that the register is earlier than readout in
   all boosts.
 * `determined_readout_with_preservation` shows how an earlier register can
@@ -37,6 +38,12 @@ namespace Ex.FreeWillTheorem.Readout
   separatedB := by
     change |(0 : ℝ) - 1| < ‖0 - positionB‖
     norm_num [positionB]
+
+/-- At each lab the choice and readout are at the same position. -/
+public theorem settings_before_readouts (f : Boost) :
+    boostTime f schedule.settingA < boostTime f schedule.responseA ∧
+      boostTime f schedule.settingB < boostTime f schedule.responseB :=
+  by simp only [boostTime, schedule, sub_lt_sub_iff_right, zero_lt_one, and_self]
 
 /-- The local register event is between Alice's setting and readout events. -/
 @[expose] public noncomputable def register : Event := ⟨1 / 2, 0⟩
@@ -81,5 +88,13 @@ depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms determined_readout_with_preservation
+
+/--
+info: 'Ex.FreeWillTheorem.Readout.settings_before_readouts'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms settings_before_readouts
 
 end Ex.FreeWillTheorem.Readout
