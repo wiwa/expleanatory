@@ -2,16 +2,15 @@
 
 *Model and analysis by Codex (AI).*
 
-Suppose someone is deciding whether to keep a choice or delegate it.
-Keeping it would let them use what they know. Delegating might be fairer to someone else.
-They try to commit to keeping the decision. If that fails, they plan to try to commit to delegating.
-In this run the first effort succeeds and the intention to keep the choice forms.
+Someone trying to make a difficult decision finally resolves to handle it personally.
+Suppose it took a real effort. Without it they wouldn't have reached that decision.
+If they were also lucky to succeed, did they make up their mind by accident?
 
-The person's plan alone leaves the outcome open.
-Yet the intention that forms can be exactly the one they tried to form,
-and their effort can be necessary for it to form on that occasion.
-That gives a reply to the objection that any choice involving luck must be accidental.
-It leaves a further question. Who or what determined which effort succeeded?
+The first model gives a reason to answer *no*. The person deliberately brought about
+the very intention they were trying to form. What remains open is whether
+they controlled which of two competing efforts would succeed.
+The second model asks how much we can infer about this particular effort
+from an experiment showing that trying improves the odds.
 
 ## The strongest reply from successful effort
 
@@ -32,8 +31,9 @@ deliberation as an opposing intention. [Kane, *The Complex Tapestry of Free Will
 
 ## Two successful ways through the same conflict
 
-Try to decide to keep. If that intention fails to form, try to decide to delegate.
-Hold this plan fixed and allow two conditions inside the process to vary.
+Take the [choice between handling a decision yourself and delegating it](COMPANION.md).
+First try to commit to handling it yourself. If you're still undecided, try to commit to delegating.
+Hold that plan fixed and allow two conditions inside the process to vary.
 Each condition can prevent the corresponding effort from succeeding.
 The model assumes the indicated variation is outside the person's control.
 An account that treats the difference as an exercise of the person needs grounds for that attribution.
@@ -45,22 +45,21 @@ An account that treats the difference as an exercise of the person needs grounds
 | Both blocked | Still open | Still open |
 | Both ready | Keep | Keep |
 
-Whenever an answer forms, the person attempted to form it.
-If we could remove the successful effort while keeping the modeled conditions and other effort policy fixed,
-that answer would fail to form. The intervention supplies a causal comparison.
-It need not be an option the person could themselves pick at this history.
-The second effort is never attempted when the first succeeds.
-What we hold fixed across the successful runs is the plan, including what to try if the first effort fails.
-The same plan is compatible with both substantive answers, so it does not settle the contrast.
+Whenever an intention forms, the person tried to form it.
+Remove the successful effort, leaving the conditions and the plan for the other effort alone.
+That particular intention no longer forms. The person needn't have had the option
+of withholding the effort for us to ask what would have happened without it.
+
+In the first two rows the plan is identical and the decisions are opposite.
+The efforts actually made differ too. Only someone still undecided after the first effort
+goes on to try the second.
 [Sequential model and Lean proofs](Sequence.lean)
 
-This defeats a specific inference. For every possible *completed* choice,
-the person's effort can be necessary for the answer to form in that run.
-That fact alone does not establish that the person controlled which conditions let one effort succeed.
-The skeptic needs those conditions to vary beyond the person's control.
-It would beg the question to infer that just from their being indeterministic.
-It would also beg the question to credit those conditions just because the resulting intention
-is one the person genuinely tried to form.
+The effort can therefore be necessary for the answer in every completed run.
+That still leaves us to explain who controlled the conditions that let one effort succeed.
+The skeptic can't infer that the conditions were beyond the person's control
+just because they were indeterministic. The defender can't claim control over them
+just because the person got a result they genuinely tried for.
 
 ## Would the answer have changed without the effort?
 
@@ -78,9 +77,9 @@ Pin the actual state to 0 with the effort made.
 * If the person had omitted the effort **in the actual state**, one model still says *delegate*.
   The other says *keep*. This concerns what the final intention would have been, regardless of when it formed.
 
-There is no cancellation of opposing effects here.
-The rate increase counts two benefiting states out of four in each model.
-It cannot tell us whether the actual successful effort was in one of those states.
+Trying never changes *delegate* to *keep* in these examples.
+It changes *keep* to *delegate* in two states out of four in each model.
+The rate increase can't tell us whether state 0 was one of them.
 The experiments sample the same law separately at each setting.
 A paired observation holding the actual state fixed, or evidence about the fallback in that state, would settle this comparison.
 [Matched records and intervention proofs](Intervention.lean)

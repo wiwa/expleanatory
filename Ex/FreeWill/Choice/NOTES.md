@@ -2,21 +2,21 @@
 
 *Design and analysis by Codex (AI).*
 
-Suppose someone decides to let a coin break a tie.
-They might delegate on every replay of a tie and keep the choice whenever one option wins.
-Lean checks both comparisons in [`delegation_can_repeat`](Model.lean).
+Suppose someone always tosses a coin when the reasons are tied
+and keeps the choice whenever one option looks better.
+Changing the reasons changes the decision to use the coin.
+Replaying the tie doesn't. [`delegation_can_repeat`](Model.lean)
 
-The [offer from a colleague](COMPANION.md) shows how a decision could pass the strong test below.
-It treats the person's assessment as their contribution and an offer of help as an outside input.
-Lean checks that combination in [`exact_choice_example`](Main.lean).
+Now consider [an offer from a colleague](COMPANION.md).
+The person keeps the task because they think they'd do it better.
+Could their assessment have changed with the very same past and offer?
+Did it settle the decision even if the offer could have gone either way?
+[`exact_choice_example`](Main.lean) gives a model where both answers are yes.
+It counts the assessment as the person's contribution and the offer as an outside input.
 
-The test concerns who settled **which answer** the person gave.
-It fails if the past, laws and inputs outside the person's control fix either
-the decision or the person's contribution. To establish it for a person,
-show how their contribution and decision could change together with those inputs fixed,
-and why their actual contribution ruled out every other answer.
-Knowing every possible answer and its probability can still leave the source undecided.
-Continue with [how to test the attribution](../Agency/NOTES.md)
+The hard part is justifying that division. Knowing every possible answer
+and its probability can still leave the source undecided.
+See [how to test the attribution](../Agency/NOTES.md)
 and [how much weight to give the evidence](../Evidence/NOTES.md).
 
 ## Which claim are we testing?
@@ -125,7 +125,7 @@ Add a copy of D to A and clause 2 always passes. Add it to U and clause 1 always
 The first move cannot create the alternative clause 1 requires.
 The proof works for any information that singles out the actual answer.
 For every permitted answer with a replay alternative, we can construct two models.
-Within each history one gives all variation to A and the other to U.
+At each history one gives all variation to A and the other to U.
 Both preserve the actual answer and every permission.
 [What a copy of D buys](Main.lean) · [Construction](Source.lean) · [Information bound](Information.lean)
 
@@ -142,10 +142,14 @@ from the unit interval. At any open history, [both accounts fit](Stochastic.lean
 Compatibility means that positive probability requires permission.
 The construction allows isolated exceptions and imposes no physical mechanism.
 
-Suppose every pair of inputs is admissible and we can set A while drawing U uniformly
-from the same finite set. For a binary decision, first check that the actual A guarantees the observed D.
-Then **some** matching table gives exact credit precisely when some setting can give the opposite.
-**Every** matching table gives credit precisely when some setting guarantees the opposite.
+Suppose every pair of inputs is admissible. We know the actual inputs and decision,
+and for each setting of A we know the answer rates when U is drawn uniformly from the same finite set.
+For a binary decision, first check that the actual A guarantees the observed D.
+If it does, we can ask how many tables consistent with those measurements pass the test.
+
+* **At least one** passes exactly when some setting of A can give the opposite answer.
+* **All** pass exactly when some setting of A guarantees the opposite answer.
+
 Both rules satisfy the speaker's two judgments. [Rules](Probe.lean) · [Bounds](Identification.lean)
 
 For example, suppose the actual setting always gives *no*.

@@ -5,13 +5,15 @@ public import Ex.FreeWill.Choice.Main
 public import Ex.FreeWill.Evidence.Repetition
 
 /-!
-# Which evidence would distinguish a proposed source from a competing input?
+# Which signal did the decision follow?
 
-In one response table D copies A. In the other D copies U. Treat all four input
-pairs as admissible here, even when a particular experiment cannot sample them.
-Give the hypotheses a common test menu, a common input law and a common way to
-record additional evidence given the inputs and decision. Both laws can depend
-on the test and on all preceding observations.
+One rule copies the signal A attributed to the person. The other copies an
+outside signal U. When the signals agree, both give the same decision D.
+All four pairs of bits are admissible, even if an experiment samples only some of them.
+
+For each test, both models use the same distribution of inputs and the same
+procedure for recording evidence given the inputs and decision. Both the
+distribution and the procedure can depend on earlier observations.
 
 ## Main statements
 

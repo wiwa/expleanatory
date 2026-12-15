@@ -2,10 +2,10 @@
 
 Exploratory Lean-verified ramblings.
 
-A personal collection of mostly AI-generated Lean 4 formalizations.
-Start with the [formalizations](#formalizations) below.
-Each exploration has a short English companion explaining the question,
-what the proof establishes and where the assumptions matter.
+This is a personal collection of mostly AI-generated Lean 4 formalizations.
+[Pick a topic](#formalizations) to start with a short example in plain English.
+The Lean proofs check what follows from the assumptions.
+Often the interesting part is what happens when you change one.
 
 ## Layout
 
@@ -63,6 +63,9 @@ See [static tooling](statics.md) for the checks and [AGENTS.md](AGENTS.md) for t
 
 ## Formalizations
 
-- [Free will](Ex/FreeWill/README.md) explores what it would take for a decision or an outcome to be up to the person.
-- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md) asks whether the past can fix
-  a particle's response when two distant experimenters can freely choose what to measure.
+- [Free will](Ex/FreeWill/README.md). If you decide to let a coin break a tie,
+  what made the decision to use the coin yours?
+- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md).
+  If two experimenters can freely choose what to measure, can the past fix how a particle responds?
+  Lean rules out a pair of fixed instruction sheets. Connecting that result to the whole past
+  still takes additional assumptions.

@@ -11,10 +11,10 @@ public import Ex.FreeWillTheorem.Histories.TwoRays
 /-!
 # Can the past predict Alice's answer?
 
-The [companion](COMPANION.md) introduces the two possible costs of a
-prediction. The [notes](NOTES.md) compare our readings of MIN with other
-formalizations. We give every recorded fact a spacetime location. Which
-facts can be held fixed together when a setting changes is a hypothesis.
+Every recorded fact has a spacetime location. If Alice had chosen another
+triple, which of those facts could have stayed the same? The [companion](COMPANION.md)
+shows how two individually possible comparisons can conflict.
+The [notes](NOTES.md) compare our readings of MIN with other formalizations.
 
 ## Main statements
 

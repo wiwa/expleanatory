@@ -8,9 +8,9 @@ two particles cannot carry local instruction sheets leaves open how those
 sheets would follow from a hypothesis about the past.
 
 Our [main result](Earlier.lean), `new_fact_or_excluded_ray`, starts with
-just one predictor. Choose a frame F and suppose everything strictly before
-Alice's readout in F determines her answer. Assume SPIN, TWIN and the
-[two-frame condition](#changing-one-setting). Then one of two things happens.
+a predictor for Alice alone. Choose a frame F and suppose the entire record
+strictly before Alice's readout in F determines her answer. Assume SPIN, TWIN
+and the [two-frame condition](#changing-one-setting). Then one of two things happens.
 
 * **A new fact distinguishes the answers.** Two runs agree on both settings
   and the entire record before Alice's choice in F. They differ on her
@@ -19,9 +19,9 @@ Alice's readout in F determines her answer. Assume SPIN, TWIN and the
   even at Bob's lab. She needn't have access to it.
 * **The predictions exclude a setting.** Bob chose first in F. The record
   before Alice's choice supplies a sheet predicting her answer for each of
-  the 40 triples. For **every** sheet that occurs there is a Bob ray that
-  occurs elsewhere but never with those predictions. Even keeping just the
-  entries for the triples containing that ray is impossible.
+  the 40 triples. Take **any** sheet that occurs. There is some axis Bob can
+  measure for which that sheet must change. Even if we keep only the predictions
+  for triples containing that axis, at least one of those entries has to change.
 
 Both cases occur. A [register](Display.lean) stores the answer before
 readout. In a [second example](Plans.lean), the predictions are already
@@ -56,13 +56,13 @@ specifies freedom relative to the respective inputs α′ and β′.
 It gives a reason to ask which inputs can be held fixed. It doesn't
 specify a single alternative preserving two entire pasts.
 
-Here is why two frames help. Change Alice's triple, keeping her past in F
+Change Alice's triple, keeping her past in F
 and her past in a frame where Bob has answered. That keeps Bob's answer.
 Reverse the roles, using a frame where Alice has answered. Both changes keep
 the same record before the first setting in F. Now
 [`both_vary_before_settings`](Before.lean) gives two runs sharing that
 record and the same matching settings, with different answers at both labs.
-The settings of the witness can depend on the record.
+Which pair of settings works can depend on the record.
 
 With one frame per change we can still keep the **intersection** of all
 the pasts of Alice's choice. Assume she chooses no later than she answers
@@ -96,9 +96,9 @@ the copies and makes no claim to reproduce quantum probabilities.
 
 ## What the other formalizations assume
 
-The test for a formalization is whether Alice can initially give different
-answers on the same axis in different triples. SPIN alone allows that.
-TWIN and the independence assumptions have work to do.
+Can Alice initially give different answers on the same axis in different
+triples? SPIN alone allows that. If the model already requires one answer
+per axis, the coloring contradiction can arise before we introduce Bob.
 
 * In [CoursIA's Lean model](https://github.com/jsboige/CoursIA/blob/cb983457086eb14b8583d3c66d85e31e1850ad1b/MyIA.AI.Notebooks/SymbolicAI/Lean/JeuDeLaVie/conway_lean/Conway/FreeWillTheorem_en.lean#L148-L197),
   a response takes a hidden state, a lab and one direction.
@@ -112,8 +112,6 @@ TWIN and the independence assumptions have work to do.
   direction. The field `spin_A` already gives a
   [forbidden coloring](https://github.com/tomdif/unifiedtheory/blob/4517cc238f88becae59b595ac6a7162731edd82d/UnifiedTheory/LayerC/KochenSpecker18.lean#L169-L173)
   by marking each zero. That contradiction requires neither MIN nor TWIN.
-  Both Lean examples use Cabello's 18 vectors with groups of four.
-  The original experiment uses triples in three dimensions.
 * [Cator and Landsman, Definition 4.1 and Theorem 4.2](https://arxiv.org/pdf/1402.1972#page=6)
   let both labs choose orthogonal triples. They require every combination
   of settings and a shared hidden state to occur. Each answer depends only
@@ -127,17 +125,16 @@ TWIN and the independence assumptions have work to do.
   each change. We explicitly keep the other setting fixed and assign
   no probabilities.
 
-The two Lean comparisons are readings of the linked source revisions.
-We did not build those projects. The papers use different mathematical
-models. None of these arguments establishes which data in an arbitrary
-frame can count as a shared state.
+Both Lean examples use Cabello's 18 vectors with groups of four.
+The original experiment uses triples in three dimensions.
+We read the linked source revisions without building those projects.
 
 In our model, [constant answers](Independence.lean) meet SPIN and allow
 both setting changes with the other answer fixed once TWIN is dropped.
 Allow Bob to see Alice's triple and [he can always agree with her](../Tables.lean).
 These checks help detect assumptions that already imply a coloring.
 
-For each background in the table, our [two implications](Independence.lean)
+For each background in the [table of pasts](#changing-one-setting), our [two implications](Independence.lean)
 recover the setting and locality conditions used in the shared-state argument
 for the 40-by-33 experiment. Compose the two changes to get any setting
 pair at each **attained** background. If a response is determined by both
@@ -174,10 +171,10 @@ We can test that move in the case of a predictor from the pre-choice
 record and the local triple. Pick one admitted pre-choice history for
 each Bob ray. Substituting the 33 records into the predictor gives
 40 × 33 answers. [`dependence_after_substitution`](Predictions.lean)
-finds a row with different predictions on two matching rays, **however**
-we chose the representatives. Writing the list is easy. Applying MIN
-at fixed list requires a reason to treat its entries as alternatives at
-one physical preparation.
+finds a row with different predictions on two matching rays, no matter
+which histories we pick. To apply MIN while holding that list fixed, we
+would need to explain why all its entries are alternatives for a single
+physical preparation.
 
 ### Which use of MIN would suffice?
 

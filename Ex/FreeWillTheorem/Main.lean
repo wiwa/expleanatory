@@ -28,45 +28,54 @@ We also ask when both answers can vary at the same pair of settings.
 
 ## Main statements
 
-* `Ex.FreeWillTheorem.setting_counts` and
-  `Ex.FreeWillTheorem.Peres.setting_geometry` check the actual settings.
-  `Ex.FreeWillTheorem.Peres.complete_matching` checks the incidence relation.
-* `Ex.FreeWillTheorem.no_local_tables` excludes two local tables.
-  `Ex.FreeWillTheorem.Experiment.no_joint_locality` derives the contradiction
-  at a fixed pair of earlier data.
-  `Ex.FreeWillTheorem.no_two_triple_model` handles two triple measurements.
-* `Ex.FreeWillTheorem.History.new_fact_or_excluded_ray` gives two possible
-  costs of predicting a readout from its strict past under a joint change
-  condition. `Ex.FreeWillTheorem.History.predictive_data_exclude_ray` tests
-  how much a predictor's inputs reveal about Bob's choice.
-* `Ex.FreeWillTheorem.Experiment.both_vary_on_a_match` finds two runs where
-  both answers change on the same shared axis, assuming remote changes preserve
-  the possible answers at each lab.
-  `Ex.FreeWillTheorem.Experiment.both_vary_of_common_answer` needs just one Alice
-  answer per triple that works across its matches and agreement of Bob's forced
-  answers on matches. `Ex.FreeWillTheorem.Countermodels.common_without_preservation`
-  shows this can hold even when both labs lose possible answers.
-* `Ex.FreeWillTheorem.Experiment.alice_varies_on_a_match` needs only agreement
-  of forced answers at each lab and joint availability on matches.
-  `Ex.FreeWillTheorem.ConstantBob.constant_bob_with_forced_agreement`
-  shows why that weaker argument stops at Alice.
-* `Ex.FreeWillTheorem.spacelike_orders` produces the two frame orders.
-  `Ex.FreeWillTheorem.Experiment.both_vary_of_earlier_preservation`
-  uses them with a separate causal premise.
-  `Ex.FreeWillTheorem.Experiment.neither_determined_of_match_agreement`
-  rules out determination by earlier data that agree on runs at the same
-  match and background.
-  `Ex.FreeWillTheorem.Experiment.earlier_difference_if_determined` traces the
-  functional hypothesis to an earlier difference at fixed settings and background.
-  `Ex.FreeWillTheorem.Experiment.no_determination_without_earlier_difference`
-  gives the frame-relative no-go result under explicit assumptions.
-  `Ex.FreeWillTheorem.Experiment.alice_not_determined_of_forced_agreement`
-  gives the Alice conclusion using only forced responses on matches.
-  `Ex.FreeWillTheorem.Experiment.no_determination_with_forced_locality`
-  applies it with comparisons available on all settings.
-  `Ex.FreeWillTheorem.Experiment.least_resolving_prefix` identifies the first
-  sufficient prefix of a specified discrete information record.
-* `Ex.FreeWillTheorem.Countermodels.separate_availability_without_joint`
-  and `Ex.FreeWillTheorem.Seeds.prefilling_breaks_locality` show why weaker
-  availability or marginal independence is insufficient.
+Names below are relative to `Ex.FreeWillTheorem`. A *match* means
+Bob's axis belongs to Alice's triple. An answer is *forced* if every
+run at the given settings and background gives that answer.
+
+### Can two instruction sheets agree?
+
+* `setting_counts`, `Peres.setting_geometry` and `Peres.complete_matching`
+  check the 40 triples, 33 axes and the matches between them.
+* `no_local_tables` rules out a pair of sheets that agree at every match.
+  `Experiment.no_joint_locality` builds the sheets from local rules when
+  one pair of data values is possible at every match.
+  `no_two_triple_model` handles the variant where both labs measure triples.
+* `Countermodels.separate_availability_without_joint` shows why having
+  each lab's data available separately won't do. `Seeds.prefilling_breaks_locality`
+  shows why unchanging marginal probabilities don't suffice either.
+
+### Which answers can vary at the same settings?
+
+* `Experiment.alice_varies_on_a_match` needs every match to be possible
+  and forced answers at each lab to agree across matches at the same local setting.
+  In `ConstantBob.constant_bob_with_forced_agreement` Bob always reports one.
+* `Experiment.both_vary_on_a_match` gets different answers at **both** labs
+  if changing either setting preserves the other lab's possible answers.
+* `Experiment.both_vary_of_common_answer` needs only one Alice answer per
+  triple that stays possible across its matches, plus agreement of Bob's
+  forced answers. `Countermodels.common_without_preservation` separates
+  these assumptions from preserving every possibility.
+
+### Which earlier facts could determine the answers?
+
+* `spacelike_orders` gives one frame with Alice first and another with Bob first.
+  `Experiment.both_vary_of_earlier_preservation` uses both orders with a
+  separate assumption about what a later change can affect.
+* `Experiment.neither_determined_of_match_agreement` excludes a predictor
+  for either lab if earlier data agree on runs at the same match and background.
+  `Experiment.alice_not_determined_of_forced_agreement` proves the conclusion
+  for Alice with just the forced-answer comparisons.
+  `Experiment.no_determination_with_forced_locality` covers all frames
+  when the comparisons extend to all settings.
+* `Experiment.earlier_difference_if_determined` finds two runs with the
+  same settings and background that any successful predictor must distinguish.
+  `Experiment.no_determination_without_earlier_difference` applies this test
+  in every frame. `Experiment.least_resolving_prefix` finds the first
+  sufficient prefix of a discrete record when one exists.
+* The [history model](Histories/Main.lean) dates the facts themselves.
+  Suppose the strict past determines the readout. Under `History.TwoFrames`
+  and TWIN, `History.new_fact_or_excluded_ray` shows that a new fact must
+  distinguish the answers or the predictions must exclude a setting for Bob.
+  `History.predictive_data_exclude_ray` shows what the predictor's own
+  pre-choice data must reveal in the second case.
 -/

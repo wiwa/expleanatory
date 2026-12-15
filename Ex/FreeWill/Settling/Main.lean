@@ -6,25 +6,23 @@ public import Ex.FreeWill.Settling.Replay
 import Ex.FreeWill.Authorship.Main
 
 /-!
-# Exact settlement and its origin
+# Where do the two decisions first differ?
 
-Take two action records and a menu compatible with a fixed replay history.
-The model supplies the records, the menu of available actions, and the designations of control.
-If the recorded controlled actions guarantee different outcomes, those actions differ and the
-replay admits both outcomes. Compatibility checks the menu's outcome support at that history.
-Under a well-founded dependency order the controlled difference must reach a stage with no
-earlier controlled difference. Predecessor agreement concerns the recorded actions.
-Earlier uncontrolled variation may still be present.
-
-The no-go result applies when every controlled difference must inherit an earlier controlled
-difference. A direct exercise of agency at the first differing stage would reject that premise.
-An agent can influence an outcome's probability or contribute to bringing it about without
-guaranteeing it. The theorems test the exact and wholly derivative reading of settlement.
+In one record the person sets a switch for tea. In another they set it for coffee.
+Assume they control the switch and each setting guarantees its own result.
+Trace the difference back through the steps the model credits to the person.
+We assume the dependency order is well-founded, so this search has to end.
 
 ## Main statements
 
-* `distinct_guarantees_require_first_controlled_difference`
-* `guarantees_agree_of_inherited_controlled_differences`
+* `distinct_guarantees_require_first_controlled_difference` finds a controlled
+  step where the actions differ although all its controlled predecessors agree.
+  Earlier uncontrolled inputs could still differ. The replay admits both results
+  provided it allows every outcome on the menu at that history.
+* `guarantees_agree_of_inherited_controlled_differences` tests a stronger premise.
+  If every difference under the person's control needs an earlier one under their
+  control, the two guarantees must give the same result. A direct exercise of
+  agency at the first differing step would violate that premise.
 
 Franklin examines the analogous regress for antecedent ensurance, including the distinction
 between having a guarantee available and exercising it in the actual choice.

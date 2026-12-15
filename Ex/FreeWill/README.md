@@ -2,44 +2,53 @@
 
 *Written by Codex (AI).*
 
-Say you let a coin break a tie. By the time it lands, you've already decided to use it.
-What made that earlier decision yours?
+By the time a coin lands, you've already decided to let it break the tie.
+Rewind to just before that decision. Could you have kept the choice for yourself?
 
-Your own [effort](Effort/COMPANION.md) might have produced the intention
-even if something outside your control decided which effort succeeded.
-One stronger reading of [“it was up to me”](Choice/COMPANION.md) asks two things.
-Could you have decided differently with all outside inputs fixed?
+Your own [effort](Effort/COMPANION.md) might have produced the intention to use the coin
+even if something outside your control determined whether the effort succeeded.
+That leaves room for two different claims about what was up to you.
+One is that your deliberation produced the decision. The other is that you settled
+**which way it went**.
+
+A [colleague offers to take over a task](Choice/COMPANION.md).
+You'd accept if you thought they'd do a better job. You don't, so you keep the task.
+Here's one way to test the stronger claim.
+Could you have decided differently with the same past and the same outside inputs?
 Did your actual contribution rule out every other answer?
-
-The model gives an example that passes both tests. Applying them to a person
-would take [evidence about which inputs they controlled](Agency/NOTES.md#verdict-and-terms-for-reopening).
+The example passes if either assessment is possible with or without the offer.
+Applying the test to a person would take
+[evidence about what they controlled](Agency/NOTES.md#verdict-and-terms-for-reopening).
 
 ## What would have to change?
 
-You can respond to reasons and still give the same answer on every
-[replay of one past](Replay/COMPANION.md).
-If a choice gets its freedom from an [earlier free choice](Authorship/COMPANION.md),
+You might use the coin on every [replay of the tie](Replay/COMPANION.md)
+and put it away whenever one option looks better.
+If you can guarantee different outcomes in two replays, can we trace the
+records back to a [first difference under your control](Settling/COMPANION.md)?
+If each free choice needs an [earlier free choice](Authorship/COMPANION.md),
 where could that chain start?
-When can we trace two different outcomes back to a
-[first difference under the person's control](Settling/COMPANION.md)?
 
 ## What could we find out?
 
-A [test of two competing signals](Agency/COMPANION.md) can reveal which one the answer followed.
-Even learning [how often each reason wins a race](Agency/Timing/COMPANION.md)
-can leave open who controlled the timing.
-If we disagree about [which inputs to credit to the person](Attribution/COMPANION.md),
-we can check how much turns on the disputed cases.
+We can [test which signal the answer followed](Agency/COMPANION.md)
+or [time a race between two reasons](Agency/Timing/COMPANION.md).
+Even a perfect measurement can leave us arguing over which inputs to credit to you.
+We can check [how much turns on the disputed cases](Attribution/COMPANION.md).
 
-What counts as [evidence](Evidence/COMPANION.md) depends on the predictions.
-How surprising is a [match with a predicted rate](Coincidence/COMPANION.md)?
-What if a rival can [revise its story after every test](Revision/COMPANION.md)?
+A [second observation](Evidence/COMPANION.md) can separate models that agree on the first.
+Reporting a [match with a predicted rate](Coincidence/COMPANION.md) instead of the exact
+count can reverse which theory the evidence favors. And a rival that can
+[revise its story after every test](Revision/COMPANION.md) can match the predictions
+of a fixed theory on any finite test, even when every version fails somewhere.
 
 ## What can an action guarantee?
 
 Compare a [lottery and a switch](Control/COMPANION.md) that can both order tea or coffee.
-Changing a [verdict](Deliberation/COMPANION.md) can raise the odds of coffee without guaranteeing it.
+Changing your [verdict](Deliberation/COMPANION.md) can raise the odds of coffee without guaranteeing it.
 Even a perfect record of how the verdict reached the switch can leave us unsure
 [who supplied it](Bypass/COMPANION.md).
-If you have no choice about two facts, can you still do something that guarantees
-one of them is false? Try the [untossed coin](Transfer/COMPANION.md).
+
+Back to the coin. You can't force heads and you can't force tails.
+You *can* force one of them to come up. The [untossed coin](Transfer/COMPANION.md)
+shows how that distinction can break a rule used in an argument against free will.

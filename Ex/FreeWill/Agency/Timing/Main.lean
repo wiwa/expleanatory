@@ -4,29 +4,27 @@ public import Ex.FreeWill.Agency.Timing.Mixed
 public import Ex.FreeWill.Agency.Reports
 
 /-!
-# A measurable process with a disputed source
+# Can we tell which reason got a head start?
 
-In each trial two considerations compete to form an intention. Give them a fixed
-joint distribution of readiness times. The investigator can delay either consideration
-and read the time, purpose and content of the resulting decision. Trials start afresh.
-The delays affect only the named consideration and leave the law of initial times intact.
+Two reasons compete to settle a decision. In each trial the investigator can
+delay one reason and observe which wins, when and with what answer.
+The [timing test](COMPANION.md) assumes that each trial starts afresh
+with the same joint distribution of readiness times. The delay adds a known
+number of ticks to one time and leaves the other alone.
 
 ## Main statements
 
 * `process_iff` gives a test with different report probabilities for any
   two distinct readiness laws, even when both considerations support the same answer.
-* `source_still_open` gives a specific ordinary way of forming the decision from
-  an outside bit and a rival that uses the proposed personal bit. Their timing
-  and purpose predictions agree on the entire menu. They give opposite answers
-  about exact control of a decision between conflicting reasons.
+* `source_still_open` asks what gave the winning reason its head start.
+  A signal credited to the person and an outside signal give the same
+  predictions on every test but opposite verdicts on control when the reasons conflict.
 * `bounded_iff` and `feasible_iff` characterize what a bounded timing experiment
   identifies and which tables of predicted rates can arise in this model.
-* `conflict_bound` and `waiting_predicts_conflict` give a predeclared statistical
-  test and a rival that always satisfies its rejection condition.
+* `conflict_bound` limits the chance of a [pattern of late decisions](NOTES.md#a-result-that-would-count-against-the-entire-family)
+  under independent sampling within each treatment. A rival that waits
+  for both reasons produces it every time in `waiting_predicts_conflict`.
   `mixed_rates` fits the proposed probabilities themselves.
-
-The selective delays are hypothetical. In `source_still_open`, two specified
-programs agree even under those delays.
 -/
 
 @[expose] public section

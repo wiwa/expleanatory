@@ -4,19 +4,21 @@ public import Ex.FreeWill.Evidence.Detection
 public import Ex.FreeWill.Evidence.Update
 
 /-!
-# What can evidence about the decision discriminate?
+# When can an experiment tell two models apart?
 
-An observation can include the intention, its timing, its purpose, or a report of agency.
-Specify the permitted tests, what they record, and a discrete prediction for each next
-observation after earlier tests. This model does not assign probabilities to bare possibilities.
+Two models can agree on every answer in isolation and still disagree about
+[a pair of answers](COMPANION.md). Each model supplies a discrete probability
+law for the next observation given the test and the record so far.
+The experimenter can use that record to decide which question to ask next.
 
 ## Main statements
 
-* `adaptive_iff` characterizes indistinguishability by adaptive experiments with a binary final report.
-  Only positive-probability histories matter. A disagreement has a prescribed record as witness.
+* `adaptive_iff` says that if any reachable prediction differs, a yes/no report
+  can expose it. Ask whether one specific sequence of answers occurred.
 * `randomized_reports_agree` allows randomization over plans and arbitrary discrete reports.
-* `no_evidence_iff` gives the exact condition for every such binary report with positive
-  predictive probability to leave a specified discrete prior unchanged.
+* `no_evidence_iff` characterizes when every yes/no report with positive
+  predictive probability leaves a discrete prior unchanged. Only hypotheses
+  with positive prior weight matter.
 
 A difference in predictions is an opportunity to obtain evidence. It gives no
 guarantee of correct identification from a single observation.

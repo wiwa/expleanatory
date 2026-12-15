@@ -3,20 +3,24 @@ module
 public import Ex.FreeWill.Deliberation.Model
 
 /-!
-# Ordinary observations and verdict interventions
+# Is the machine reading the cue or the verdict?
 
-The two models give the same cue, verdict, and order for every normal run with coupled noise.
-Setting the verdict to `true` at cue `false` raises the probability of the order `true` in one model.
-The probability in the other model stays at its baseline.
-This concerns the causal influence of the imposed verdict on the order distribution.
-The source of the verdict is a separate question.
+Normally the verdict copies the cue. To tell which one the machine reads,
+force them to disagree. In the [drink example](COMPANION.md), `false`
+means tea and `true` means coffee. Set the verdict to coffee while the cue
+still says tea. The test assumes we can do this without changing the noise
+that sometimes flips the order.
 
 ## Main statements
 
-* `observations_agree`
+* `observations_agree` pairs every ordinary run with one in the other model
+  by using the same noise in both.
 * `verdict_intervention_changes_chance` and `cue_rule_intervention_chance_stays_fixed`
-* `no_imposed_verdict_guarantees_an_order`
-* `observations_do_not_determine_verdict_effect`
+  separate the models when we override the verdict.
+* `no_imposed_verdict_guarantees_an_order` shows that even the machine
+  that reads the verdict can still give either drink.
+* `observations_do_not_determine_verdict_effect` rules out inferring the
+  effect of an override from the ordinary records alone.
 -/
 
 namespace Ex.FreeWill.Deliberation

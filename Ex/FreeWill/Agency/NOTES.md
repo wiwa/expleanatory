@@ -2,11 +2,15 @@
 
 *Analysis and proposed tests by Codex (AI).*
 
-Suppose someone is torn between keeping a choice and delegating it to a coin.
-They decide to delegate. Grant that we can tell when they used their own deliberation
-and when a device overrode it. Grant that their own report is always accurate too.
-Even then, [two models](Experience.lean) can give the same odds for every report in these tests
-and disagree about what broke the tie in favor of delegating. The toss itself is still to come.
+Someone decides to let a coin break a tie. Before the toss, they say,
+“I made up my own mind to use the coin.” Suppose they can always tell
+when their deliberation produced a decision and when a device overrode it.
+An independent observer can check their report.
+
+That leaves a question even on the trials where everyone agrees they decided for themselves.
+What tipped the balance in favor of using the coin?
+[Two models](Experience.lean) disagree about that while giving the same odds
+for every report available in these tests.
 
 ## What would a source have to do?
 
@@ -16,8 +20,8 @@ and U for the inputs we treat as outside their control.
 A must be able to make a difference at the actual U, and the actual A must secure D across admissible runs.
 These are two demands someone can dispute separately.
 
-A proponent can decline to say what a primitive exercise of agency is made of.
-Ask which inputs would have changed in comparisons with a different answer.
+Even if an account treats agency as primitive, we can ask what changes
+in the runs where the person decides differently.
 
 1. Is there **one** such comparison in which only inputs credited to the person change?
 2. Does **every** such comparison change at least one input credited to the person?
@@ -65,13 +69,19 @@ An unmeasured run may give any answer independently of the other blanks.
 The first test grants every undecided attribution. The second withholds all of them.
 Both are exact because, for a fixed list of changes, crediting more inputs can only help.
 If even the first fails, inventing a new name for an old distinction cannot rescue the claim.
-If only the first passes, we have permission to construct a favorable model and no compulsion to believe it.
+If only the first passes, the evidence fits both a favorable model and an unfavorable one.
 
 For example, [credit the first bit and leave the second open](../Attribution/NextProbe.lean).
-Observe (1, 1) ↦ 1 and (0, 1) ↦ 0. Both verdicts are still possible.
-If (1, 0) gives 1, credit is forced even with (0, 0) unmeasured.
-If it gives 0, crediting the second bit forces a pass and excluding it forces a failure.
-Both verdicts remain possible while that bit is unclassified.
+At (1, 1) the answer is 1. Changing only the first bit gives (0, 1) and the answer becomes 0.
+We've shown that an input we credit to the person can make a difference.
+Now change only the second bit from the original pair. At (1, 0) there are two possibilities.
+
+* If the answer stays 1, the first bit suffices for the actual answer.
+  The test passes however we classify the second bit.
+* If the answer becomes 0, the second bit can also reverse the decision by itself.
+  The test now passes exactly when we credit that bit to the person too.
+
+Either way, measuring (0, 0) would add nothing to this verdict.
 
 Three ways to evade this test illustrate why its premises matter.
 

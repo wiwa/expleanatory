@@ -5,16 +5,18 @@ public import Ex.FreeWill.Choice.Main
 /-!
 # Two successive efforts to form an intention
 
-The person first tries to decide to keep the choice. If that effort fails or is absent,
-they can try to decide to delegate. The model ends at the intention or an open question.
-The two success conditions are independently variable. They may be internal to
-deliberation. Treating those conditions as outside the person's control is a premise
-of this interpretation of the model.
+The person can try to commit to handling a decision themselves. If they remain
+undecided, they can try to commit to delegating it. If neither effort succeeds
+the matter remains open. We stop at the intention, before anyone acts on it.
+
+Each effort has its own success condition. We allow all four combinations
+and treat them as outside the person's control. Both conditions could be internal
+to deliberation. Who controls them is an assumption of the model.
 
 ## Main statements
 
-* `success_needs_effort` says that every commitment came from an attempted effort
-  directed at that answer and counterfactually depended on it at the actual conditions.
+* `success_needs_effort` says that every intention came from an effort
+  directed at that answer. Remove the effort and that intention no longer forms.
 * `first_attempt_leaves_question_open` distinguishes the other option from the
   absence of a decision when the first effort could have succeeded.
 * `opposite_answers_under_same_plan` gives opposite completed intentions with the

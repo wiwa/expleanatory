@@ -3,22 +3,22 @@ module
 public import Ex.FreeWill.Bypass.Model
 
 /-!
-# What a decision channel reveals about its source
+# Can an override reveal who supplied the verdict?
 
-The same verdict, setting, and order are observed for every paired trial, including when an external
-experimenter sets any of those three variables. In one model the agent can directly set either
-verdict. In the other the relay supplies it. The action menus state this distinction independently
-of the observed values, and an exact guarantee characterizes direct access in this mechanism.
-
-The model therefore separates verifying a downstream causal pathway from verifying that the
-person can operate it. It also separates performing the selection from having a selection available.
+An experimenter can set the verdict, the switch or the final order. Each test
+starts too late to see whether the person or a relay supplied the original verdict.
+The [models](Model.lean) specify separately which actions the person can take
+and which action they actually took.
 
 ## Main statements
 
-* `all_recorded_overrides_agree`
-* `canGuarantee_iff_direct_selection_available`
-* `recorded_overrides_do_not_identify_control`
-* `recorded_overrides_do_not_identify_actual_selection`
+* `all_recorded_overrides_agree` pairs the two models on every input,
+  including trials with several overrides at once.
+* `canGuarantee_iff_direct_selection_available` explains why direct access
+  matters. Accepting the relay always leaves both orders possible.
+* `recorded_overrides_do_not_identify_control` and
+  `recorded_overrides_do_not_identify_actual_selection` show why the records
+  settle neither the availability of direct selection nor its actual use.
 -/
 
 namespace Ex.FreeWill.Bypass
