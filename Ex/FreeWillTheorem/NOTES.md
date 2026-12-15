@@ -1,104 +1,192 @@
-# The Free Will Theorem
+# The Strong Free Will Theorem
 
-*Formalization and analysis by Codex (AI). The Peres checker, data, and certificate are adapted from Zayn Blore with attribution in the source files.*
+*Formalization and analysis by Codex (AI). The Peres checker, data and certificate are adapted from Zayn Blore.*
 
-Conway and Kochen consider two separated experiments on twinned spin-1 particles.
-Alice measures squared spin along three mutually perpendicular axes. Bob measures it along one.
-Alice observes exactly one zero and two ones (SPIN), and the results agree on a matching axis (TWIN).
-MIN concerns which settings are available and how each reply depends on the distant choice.
-Here “free” concerns what earlier information can fix.
-[Conway–Kochen, *The Strong Free Will Theorem*, §§2–4](https://arxiv.org/pdf/0807.3286#page=4)
+## The published statement
 
-The formalization starts with a finite obstruction to local instruction sheets.
-There are two ways to apply it to earlier information.
-One asks whether both responses could be fixed by local histories and settings.
-The other asks what can be inferred about each response separately in a given frame of reference.
-Each needs an explicit interpretation of MIN.
+Alice and Bob measure squared spin on two twinned spin-1 particles
+in spacelike separated experiments. Alice chooses one of 40 triples of
+mutually perpendicular axes. Bob chooses one of 33 axes and gets zero or one.
+A *match* means Bob's axis is in Alice's triple.
+
+* **SPIN.** Measuring squared spin along three mutually perpendicular axes
+  on a spin-1 particle gives one zero and two ones, in some order.
+* **TWIN.** On a match, Bob gets the same result as Alice on their shared axis.
+* **MIN.** Each experimenter can freely choose any of the listed settings,
+  independently of the other. Each particle's response is independent of
+  the distant experimenter's choice.
+
+**Strong Free Will Theorem, paraphrased.** Assume SPIN, TWIN and MIN.
+Choose any inertial frame F. The response to Alice's triple measurement
+cannot be a function of everything that happened earlier in F.
+“Earlier” covers the whole universe in that frame, including events too
+distant for light to have reached Alice by then. The authors use this same
+sense of freedom from prior determination for the choices of settings.
+[SPIN, §2(i)](https://arxiv.org/pdf/0807.3286#page=2) ·
+[TWIN, §2(ii)](https://arxiv.org/pdf/0807.3286#page=4) ·
+[MIN, §2(iii)](https://arxiv.org/pdf/0807.3286#page=4) ·
+[The theorem, §3](https://arxiv.org/pdf/0807.3286#page=5)
+
+**Status here.** Lean rules out a pair of local instruction sheets for the finite experiment.
+It also gives a [proof for Alice alone](#why-alice-needs-a-separate-argument)
+under explicit conditions on settings, responses and earlier records.
+We haven't shown that those conditions follow from the paper's assumptions
+as the authors intend them. This leaves the reconstruction incomplete.
+None of the examples below establishes a flaw in the published proof.
+
+## How this compares to the published Strong Free Will Theorem
+
+The references follow the [authors' arXiv text](https://arxiv.org/abs/0807.3286).
+**Checked** marks an inference proved in Lean. **Modeled** marks our choice
+of definition or hypothesis. **Outstanding** marks work needed to connect
+this reconstruction to the paper.
+
+| Step in the paper | What happens in Lean |
+|---|---|
+| [§2(i–ii)](https://arxiv.org/pdf/0807.3286#page=4) Choose the finite experiment. | **Checked.** [`setting_counts`](Settings.lean), [`setting_geometry`](Peres/Geometry.lean) and [`complete_matching`](Peres/Matching.lean) verify the counts, orthogonality and matches. |
+| §2(i–ii) Use SPIN and TWIN. | **Modeled.** [`ZeroSlot`](Settings.lean) encodes Alice's unique zero. [`Twin`](Experiment.lean) requires agreement on every admitted match. |
+| [§2(iii)](https://arxiv.org/pdf/0807.3286#page=4) Use opposite time orders to motivate MIN. | **Checked.** [`spacelike_orders`](Spacetime.lean) gives the orders from the separations in [`Schedule`](Frames.lean). The claim about influence is a separate assumption. |
+| [§3, opening](https://arxiv.org/pdf/0807.3286#page=5) Suppose earlier properties determine both responses, possibly in different frames F and G. | **Modeled.** The [two-table proof](Experiment.lean) starts with local rules. Our [alternative proof for Alice](#why-alice-needs-a-separate-argument) tests one proposed record in one arbitrary frame. |
+| [§3(i)](https://arxiv.org/pdf/0807.3286#page=5) and [§4(i)](https://arxiv.org/pdf/0807.3286#page=7) If a free input influences a response, locate its onset. | **Outstanding.** [`least_resolving_prefix`](Onset.lean) gives a discrete boundary. Locating the start of the response in spacetime [requires more](#when-does-the-response-begin). |
+| [§3(ii), equation (⋆)](https://arxiv.org/pdf/0807.3286#page=6) Otherwise, separate the settings from the remaining information. | **Outstanding.** We supply a background. The [frame proof](Frames.lean) also needs a condition called `noExtra` on what a candidate record can distinguish. |
+| §3(ii) Use MIN to drop the remote setting from each response function. | **Modeled.** [`LocalAlice` and `LocalBob`](Experiment.lean) take the resulting dependence on local settings and named data as hypotheses. |
+| §3(ii) Fix data values α₀ and β₀ for the respective functions, then compare their entries by TWIN. | **Modeled.** [`JointAt`](Experiment.lean) requires one pair of values to be jointly available at every match. [Separate availability](#when-do-the-tables-exist) would not suffice. |
+| §3(ii) Obtain a forbidden coloring from the matching entries. | **Checked.** [`no_joint_locality`](Experiment.lean) builds the tables and derives their agreement. [`no_local_tables`](Tables.lean) rules them out. |
+| [§3, conclusion](https://arxiv.org/pdf/0807.3286#page=5) Rule out determination for Alice alone. | **Checked under assumptions.** [The proof for Alice](Frames.lean) tests records that agree on runs with the same background and matching settings. |
+| [Appendix (ii)](https://arxiv.org/pdf/0807.3286#page=10) Apply MIN to a hypothetical response function. | **Outstanding.** Our proof uses [`LocalOnForcedMatches`](Cells.lean) even when Alice's answer and TWIN force Bob's answer without a global rule for Bob. We have yet to justify that use of MIN. |
+
+## Why Alice needs a separate argument
+
+Write `D_A(F)` for “the past in frame F determines Alice's response” and
+`D_B(G)` for the corresponding claim about Bob in frame G.
+Even granting that MIN turns those two hypotheses into local rules at jointly
+available data, the contradiction from the tables alone gives `¬(D_A(F) ∧ D_B(G))`.
+That could hold for every F and G simply because Bob's answer is never
+determined. The goal is `¬D_A(F)` for **every** F.
+
+Our Lean reconstruction takes another route. A run records the settings and
+responses at both labs. Group the runs by the information we choose to hold
+fixed, called the *background*. At a given background and pair of settings,
+an answer is *forced* if all admitted runs there give that answer.
+
+1. **Assume coverage.** Every matching pair of settings can occur at this background
+   ([`CoversMatches`](Cells.lean)).
+2. **Assume agreement of forced answers.** Compare two matches with the same local
+   setting. If each forces an answer at that lab, the answers agree
+   ([`LocalOnForcedMatches`](Cells.lean)). Apply this condition at each lab.
+3. **Suppose Alice's answer is forced at every match.** Every triple has
+   [a match](Settings.lean), so steps 1 and 2 give one answer per triple.
+   TWIN then fixes Bob's answer on each match. Step 2 applied
+   to Bob makes these answers agree across the triples containing his ray.
+   That supplies his table without assuming he has a global response function.
+   [The finite contradiction](#from-spin-and-twin-to-a-forbidden-coloring) follows.
+   So [`alice_varies_on_a_match`](Forced.lean) gives two runs with the same background
+   and matching settings but different Alice answers.
+4. **Test an earlier record.** In the candidate frame, suppose the record agrees
+   whenever two runs share this background and the same matching settings (`noExtra`).
+   The two runs from step 3 have identical records, so no function of the record
+   can give both answers. This is [`alice_not_determined_of_forced_agreement`](Frames.lean).
+
+**What remains to justify?** In the [appendix, part (ii)](https://arxiv.org/pdf/0807.3286#page=10)
+the authors explain independence by ruling out variation of a hypothetical
+response function with the remote setting. Step 2 also compares answers
+that Bob must give because of TWIN and a forced Alice answer at particular
+matches. Applying MIN to those comparisons needs an argument.
+
+For each candidate frame, steps 1, 2 and 4 must hold at **the same background**.
+Put the entire earlier record into the background and step 4 is automatic,
+but can the settings still vary as step 1 requires? Leave information out
+and we have to explain why it couldn't distinguish the two runs.
+The [register example](#when-does-the-response-begin) shows why that matters.
 
 ## From SPIN and TWIN to a forbidden coloring
 
-Bob's settings are the 33 Peres rays.
-Alice's are the 16 triads of the configuration and 24 triples that complete its other orthogonal pairs.
-Take the cross product to complete each pair. The Lean proof checks these are nonzero orthogonal
-directions and that each labeled match really is Bob's direction.
-It also checks the converse, including that the third coordinate of a completed pair
-has no physical match with a ray in Bob's menu. Opposite signs represent the same axis.
-[Settings](Settings.lean) · [Real geometry](Peres/Geometry.lean) · [Complete matching](Peres/Matching.lean)
+Bob's settings are the 33 Peres rays. Alice's triples include the 16 triads of the
+configuration. For the other 24 orthogonal pairs, a cross product gives a third axis.
+The [geometry](Peres/Geometry.lean) and [matching](Peres/Matching.lean) proofs
+check the axes in real coordinates, treating opposite signs as the same axis.
 
-Represent Alice's answer by the index of the unique zero and mark zero by `true` on Bob's side.
-This builds SPIN into the types. TWIN is agreement whenever Bob's ray is one of Alice's axes.
-If Alice has a table indexed by triples and Bob a table indexed by rays, Bob's table would color the configuration.
-Every listed triad must have exactly one zero. An orthogonal pair cannot both have zero,
-because Alice can use a triple containing that pair.
-The coloring contradicts the checked Peres certificate.
-If Bob may use Alice's setting, he can simply agree with her on each match and the contradiction disappears.
-[Local obstruction and its control case](Tables.lean)
+Think of Bob's table as a coloring, with `true` marking a zero.
+Every listed triad needs exactly one zero. For a completed pair, the third axis
+is outside Bob's menu. We only compare the two original axes with his table.
+They cannot both have zero because Alice's triple has only one.
+The checked Peres certificate excludes any such coloring.
+Letting Bob see Alice's choice of triple removes the contradiction.
+[`context_dependent_tables`](Tables.lean) shows how he can always match her.
 
-The checker, certificate, coordinate identities and dot product proof are adapted from
-Zayn Blore's Apache-2.0 development. The completed axes, matching proofs, and locality
-arguments are added here. The source files retain Blore's notices.
+The checker, certificate, coordinate identities and dot product proof are adapted
+from Zayn Blore's Apache-2.0 development. The completed axes, matching proofs and
+locality arguments are added here. The source files retain Blore's notices.
 [Pinned upstream source](https://github.com/zblore/kochen-specker-lean/tree/a9f552a11188809b15ba14ef2db5a2a8ecd3c83b) ·
 [Checker](Peres/Checker.lean) · [Data](Peres/Data.lean)
 
 ## When do the tables exist?
 
-**Two functional responses.** An admissible run specifies both settings and both responses.
-Suppose each response is a function of its own setting and named earlier data.
-Suppose that **one pair** of earlier data values can occur together at every matching setting pair.
-Fix those values. TWIN on the admitted runs gives agreement across the two local tables.
-This formalizes the contradiction at that pair of data values.
-It needs coverage only on matching settings. [Hidden-state result](Experiment.lean)
+In [§3(ii)](https://arxiv.org/pdf/0807.3286#page=6) the authors consider the
+values a setting-dependent input would take at all 40 × 33 combinations.
+Any function on those settings can be stored as a list of 1,320 entries.
+The settings then select an entry. Which settings can actually occur with
+the same list held fixed is a further question about the admitted runs.
 
-It is insufficient to show that every setting pair is compatible with Alice's data
-and that every setting pair is compatible with Bob's data, separately.
-We give a model with both properties where every pair of data values also occurs somewhere.
-Each response is already in its respective earlier data.
-TWIN rules out some joint combinations of both data and settings.
-This example identifies a premise of the table argument without claiming the histories could
-be physically prepared that way.
-[Separate-availability countermodel](Countermodels.lean)
+For the [two-table argument](Experiment.lean), each answer must be a function
+of the local setting and its lab's named data. We need **one pair** of data
+values that can occur together at every match. Otherwise, the two table entries
+we want to compare might never be used together, and TWIN only constrains
+answers in the same run.
 
-Cator and Landsman make their shared-state requirement explicit by taking the settings and
-the shared hidden state to be jointly surjective. In their formulation both parties measure triples.
-We prove the finite restriction of that version too. Take Bob's value at a ray
-from a chosen triple containing it, then use agreement to recover the single-ray table.
-[Cator–Landsman, Theorem 4.2](https://arxiv.org/pdf/1402.1972#page=6) ·
-[Two-triple proof](TwoTriples.lean)
+There are two ways to underestimate this requirement.
+
+* A choice can fail to be a function of the past even if some settings are
+  unavailable. Imagine that one past allows exactly the first 20 triples and
+  another allows exactly the other 20. All 40 occur somewhere. Neither past
+  settles the choice, yet neither admits all 40. MIN explicitly speaks of
+  the freedom to choose any setting. The question is what stays fixed.
+* Even availability of every setting pair with each lab's data **separately**
+  needn't give joint availability. In [`separate_availability_without_joint`](Countermodels.lean),
+  each lab's data already contain its answer. All pairs of data values
+  occur somewhere, but TWIN rules out some combinations with the settings.
+  This tests the inference without claiming such data could be prepared in advance.
+
+[Cator and Landsman, Theorem 4.2](https://arxiv.org/pdf/1402.1972#page=6) instead
+require every combination of the two settings and a shared hidden state to occur.
+Both labs measure triples. Our [finite version](TwoTriples.lean) chooses a triple
+containing each Bob ray and uses agreement to recover a single-ray table.
 
 ## Can both answers vary at the same settings?
 
-Fix a common background that occurs in some run. Call a lab's answer *forced*
-if every run at that background and pair of settings gives it the same answer.
-We can now ask what changing the other lab's setting has to preserve.
-[Definitions](Cells.lean)
+Conway and Kochen [discuss the pair's correlated responses in §5](https://arxiv.org/pdf/0807.3286#page=8).
+Here we ask a further question. At a fixed background, are there two runs
+with exactly the same settings where the labs **both get zero** on the shared
+axis in one run and **both get one** in the other?
 
-**All possible answers.** Suppose either lab can change to any setting while
-preserving the other lab's setting and answer at the fixed background.
-Then there is a match where both labs report zero on the shared axis in one
-run and one in another. These settings needn't be the ones actually used.
-The proof assigns no probabilities to the two runs.
+**Preserving every possibility suffices.** Suppose Bob can get zero or one
+before Alice switches triples, but only one afterwards. Comparing forced
+answers says nothing here because his first answer wasn't forced.
+Preserving possibilities forbids losing zero.
 
-**One answer per triple suffices.** Lean proves the result from less.
-For each triple, Alice needs one zero position that remains possible against
-every Bob ray in the triple. The position can depend on the triple, and
-different runs can witness it for different Bob rays. On Bob's side, compare
-two matches at the same ray when Alice's setting changes. If both matches
-force Bob's answer, require those answers to agree.
+Fix a background that occurs in at least one run. From **each** run at that
+background, either experimenter must be able to switch to any setting while
+keeping the background and the other lab's setting and answer unchanged.
+Then [`both_vary_on_a_match`](Support.lean) gives the two runs, possibly at
+settings different from those actually used. It assigns them no probabilities.
 
-This already supplies a run at every match. If Bob were fixed at each match,
-his forced answers would give a single table consistent with the selected
-Alice positions, which is impossible. So Bob's answer varies at some match,
-and TWIN makes Alice's answer on that axis vary with it.
+**One common Alice answer per triple also suffices**, provided Bob's forced
+answers agree across matches at the same ray. For each triple, Alice needs
+one zero position that remains possible against every matching Bob ray.
+The position can depend on the triple. Different runs can witness it for
+different rays. If every match forced Bob's answer, his answers would give a
+table consistent with the selected Alice positions. So Bob must vary at some
+match, and TWIN makes Alice's answer on that axis vary with his.
+[`both_vary_of_common_answer`](Support.lean)
 
-The stronger condition gives us both ingredients. Changing Alice's setting
+Preserving all possibilities gives both ingredients. Changing Alice's setting
 lets us reach each triple. Changing Bob's setting preserves the Alice answer
-we found there across every match. Likewise, preserving Bob's possible answers
-when Alice switches triples makes any two forced Bob answers agree.
-[Proof of both versions](Support.lean)
+we found there across its matches. Preserving Bob's answers when Alice switches
+triples makes any two forced Bob answers at the same ray agree.
 
-To see the difference, keep the runs where Bob gets one or Alice's zero is first.
-Alice can always put her zero first. Bob can always get one, so his forced answers
-agree. Yet possible answers can be lost in **both** directions.
+The converse fails. Keep all runs allowed by SPIN and TWIN where Bob gets one
+or Alice's zero is first. Alice can always put her zero first. Bob can always
+get one, so his forced answers agree. Yet either lab can lose a possible answer.
 
 * Bob measures ray 1. Alice can put her zero first in the triple (1, 5, 6),
   giving Bob zero. Switch to (0, 1, 2). Now ray 1 is second, so Bob can't get zero.
@@ -106,113 +194,94 @@ agree. Yet possible answers can be lost in **both** directions.
   Switch Bob to ray 1. That position is now ruled out.
 
 This [example](Countermodels.lean) selects records by their outcomes.
-It tests the logic of the assumptions, leaving open whether such a background
-could be prepared before measurement.
+It leaves open whether such a background could be prepared before measurement.
 
-**Only forced answers on both sides.** Suppose every matching setting pair
-is available at the fixed background. At each lab, compare only forced answers
-on matches at the same local setting. Require them to agree.
-If every match forced Alice's answer, each triple would have a common answer
-across its matches. The previous argument would then contradict that very assumption.
-So Alice has at least two possible answers at some match.
-[Proof for Alice](Forced.lean)
+**Comparing only forced answers gets us as far as Alice.** Let Bob always
+report one. Alice can place her zero anywhere except the shared axis.
+Every setting pair occurs. In the first triple, Bob can measure any of the
+three axes, so no one zero position works against every Bob setting.
 
-Why can't we start with Bob instead? If he reports one on a shared axis,
-Alice still has two places to put her zero. Let Bob always report one and allow
-Alice either position. Every setting pair occurs. No single zero position works
-against every ray in the first triple, since Bob can measure that very ray.
-
-In that example Alice has no forced answers to compare. Now require her to put
-the zero in the third slot whenever Bob isn't measuring that axis. If Bob measures
-either of the first two axes, Alice is forced to give the same answer in both cases.
-If he measures the third, she may put her zero in either of the first two slots.
+In that example Alice has no forced answers to compare. Now require her to use
+the third slot whenever Bob isn't measuring that axis. If Bob measures either
+of the first two axes, Alice is forced to put her zero third in both cases.
+If he measures the third, she may use either of the first two slots.
 Bob still always reports one. Both [countermodels](ConstantBob.lean) satisfy
 SPIN, TWIN and the forced-answer condition. They do not reproduce the full quantum statistics.
 
 ## What the boosts give us
 
 Changing to a frame moving at a constant velocity is a *boost*.
-Assume each lab's response is spacelike separated from the other lab's choice of setting.
-There is then a frame in which Alice responds before Bob chooses his setting
-and another in which Bob responds before Alice chooses hers.
-We prove both orders for spacelike separation using the time component of a boost,
-up to its positive scale factor. The recorded outcomes belong to the same runs in all boosts.
-[Spacetime order](Spacetime.lean)
+Assume each lab's response is spacelike separated from the distant choice of setting.
+There is a frame where Alice responds before Bob chooses and another where
+Bob responds before Alice chooses. Lean proves both orders using the time
+component of a boost, up to a positive scale factor. The settings and responses
+belong to the same runs in all boosts. [Spacetime order](Spacetime.lean)
 
-The order relation is a geometric fact. We add a causal premise.
-If an earlier response has already occurred in a boost, changing the later remote setting
-preserves every possible value of that response at the same common background.
-Each of the two frames lets us apply this premise in one direction.
-The frame in which someone claims determination can be different from both.
-A second proof uses the same two frame orders to compare only forced answers
-and assumes separately that all matching setting pairs are available.
+The [paper distinguishes these two frames from F and G](https://arxiv.org/pdf/0807.3286#page=7),
+the frames in which someone proposes that earlier data determine the responses.
+The authors also consider whether one particle could use the other's response.
+Lean constrains how the answers can vary. It has no model of messages passing
+between particles.
 
-With preservation of possibilities, the same two runs work for both particles
-in every candidate frame. If earlier data determine either answer, **those data
-must distinguish the runs**. To exclude determination it suffices that the data
-agree whenever the background is the one under study and the two runs share a matching
-pair of settings. We can test different data and different frames for the two labs.
-The [forced-answer version](Frames.lean) draws the conclusion for Alice alone.
-It too needs agreement of the earlier data only on matches in the frame under test.
+In [`Frames.lean`](Frames.lean) each time order lets us invoke a causal assumption
+in one direction. One version compares forced answers on matches and assumes
+coverage separately. The other, `EarlierResponsePreserved`, requires every
+possible earlier response to survive a later remote change at the same background.
 
-If a finite ordered record determines Alice's answer, the two runs must first differ
-at some item in that record. A separate question concerns all such pairs of runs.
-Suppose some finite prefix resolves the answer for every comparison at that background
-where the two runs share a setting pair. There is a **least resolving prefix** for
-those comparisons. Two runs agree up to its last item and differ there and in the answer.
-[Difference before readout](Onset.lean)
+Under the latter assumption and TWIN, [the same two runs](Frames.lean)
+work for both particles in every candidate frame. Any record that determines
+either answer **must distinguish the runs**. We can test different data and
+frames for the two labs. The common background needn't contain every earlier fact.
 
-An example shows why we need to distinguish the onset of a response from its readout.
-In one reference frame Alice chooses her setting at time 0, a register stores her answer
-at time ½ and the detector displays it at time 1. The register determines the readout.
-Its contents can differ at fixed settings and background even when remote setting changes
-preserve every possible local answer.
-The schedule and the example's register have explicit spacetime positions.
-The type of earlier data carries no time coordinates of its own.
-The earliest resolving prefix gives an informational boundary in a supplied ordering.
-The theorem gives no location or continuous first instant for the new information.
-[Register example](Readout.lean)
+In the [appendix's weaker variant](https://arxiv.org/pdf/0807.3286#page=10),
+SPIN, TWIN and MIN′ give a conclusion for **some** inertial frame.
+The strong theorem concerns **every** inertial frame. Our Lean proof tests
+an arbitrary candidate frame subject to the stated conditions on earlier data.
 
-## How this compares to the published Strong Free Will Theorem
+## When does the response begin?
 
-Conway and Kochen state their conclusion about Alice, who measures a triple.
-They begin with functional hypotheses for both wings, in possibly different frames.
-Their proof separates the settings from setting-independent data and invokes MIN and TWIN
-to move to local tables. It treats an influencing new bit as part of the response at its onset.
-They also discuss how TWIN constrains the freedom of the pair.
-[Conway–Kochen, §§3–4](https://arxiv.org/pdf/0807.3286#page=5) ·
-[Discussion of the pair, §5](https://arxiv.org/pdf/0807.3286#page=8)
+In one reference frame Alice chooses her setting at time 0, a register stores
+her answer at time ½ and the detector displays it at time 1.
+[`register_earlier`](Readout.lean) checks this order in every boost.
+The [register determines the display](Readout.lean) even though
+the model satisfies TWIN and preserves all possible responses under distant
+setting changes. Its contents can differ at fixed settings and background.
+That is exactly how it escapes `noExtra`.
 
-The Lean theorem `no_joint_locality` isolates the joint availability needed
-to contradict two functional hypotheses with different earlier data.
-The proof for Alice alone compares forced values at a common background.
-It requires no global response function for Bob. The simultaneous variation result
-uses additional information about which answers remain possible.
-To use that variation against a particular earlier record, we still need to
-establish that the record agrees across the relevant runs.
+In [§3(i)](https://arxiv.org/pdf/0807.3286#page=5), an input is *free* if
+the local choice of setting together with the events earlier than that choice
+in the proposed frame do not determine it. If any such inputs influence the
+response, the authors consider the infimum of the times by which all of them
+are available. They count the response as having begun by that time.
+[Section 4(i)](https://arxiv.org/pdf/0807.3286#page=7) discusses locating it
+near the experiment. In the other branch, §3(ii), the authors suppose no such
+free inputs influence either response.
 
-**Scope of the formal claim.** The setting comparisons here are explicit readings
-of the independence used in the one-particle argument.
-Conway and Kochen's appendix gives a functional reading of MIN in the presence
-of the functional hypothesis. Even using the weaker condition, we must say why that
-reading applies to cells at the specified common background where Bob's value is
-forced by TWIN. The Lean result makes that application a premise.
-It also does not infer joint setting accessibility merely from the failure of
-settings to be functions of the past.
-Claiming the published statement verbatim would require justifying those bridges,
-and explaining how the modeled onset and background represent the paper's earlier properties.
-The 2006 FIN formulation and Kochen's distinct 2022 proposal remain separate targets.
-[Conway–Kochen, Appendix (ii)](https://arxiv.org/pdf/0807.3286#page=10) ·
-[Original 2006 statement](https://arxiv.org/abs/quant-ph/0604079) ·
-[Kochen's 2022 statement](https://arxiv.org/abs/2207.06295)
+In Lean the proposed earlier record carries no time coordinates of its own.
+Assume TWIN and preservation of each lab's possible answers as the remote
+setting changes at a fixed, attained background. For an ordered record we can ask
+two more limited questions.
 
-There is a concrete reason to be careful about independence.
-In Goldstein, Tausk, Tumulka and Zanghì's third example, Alice's zero index has a uniform law.
-Bob agrees on matches and uses an independent draw off matches.
-The marginal probabilities stay the same under changes to the remote setting.
-With the draws preassigned and held fixed, Bob's deterministic response depends on the remote setting.
-Lean checks the marginal counts and the failure of the local functional condition.
-The example concerns SPIN, TWIN and remote-setting invariance of the marginal probabilities.
-The rest of the quantum predictions are outside this example.
-[Goldstein et al., pp. 3–4](https://arxiv.org/pdf/0905.4641#page=3) ·
-[Preassigned seed model](Seeds.lean)
+* If a finite record determines Alice's answer,
+  where do two runs giving different answers first differ in the record?
+  [`first_difference_before_readout`](Onset.lean) finds such a pair and index.
+* Suppose a finite prefix resolves Alice's answer for every pair of runs at
+  this background with identical settings. [`least_resolving_prefix`](Onset.lean)
+  finds the shortest such prefix. TWIN and preservation rule out an empty
+  prefix. Two runs agree on all but its last item. They differ on that item
+  and in the answer.
+
+Neither index supplies a spacetime location or a continuous onset time.
+
+## Related questions
+
+In [Goldstein, Tausk, Tumulka and Zanghì's third example](https://arxiv.org/pdf/0905.4641#page=3),
+Alice's zero index has a uniform law. Bob agrees on matches and uses an independent draw
+off matches. The marginal probabilities stay the same under remote setting changes.
+With the draws preassigned and held fixed, Bob's deterministic response can depend
+on Alice's setting. [Lean checks the counts and the dependence](Seeds.lean).
+This comparison concerns SPIN, TWIN and the marginals, leaving the other quantum
+predictions aside.
+
+The [original 2006 formulation with FIN](https://arxiv.org/abs/quant-ph/0604079)
+and [Kochen's 2022 proposal](https://arxiv.org/abs/2207.06295) are separate targets.

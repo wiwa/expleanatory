@@ -11,10 +11,17 @@ public import Ex.FreeWillTheorem.TwoTriples
 /-!
 # The Conway–Kochen Free Will experiment
 
-At a common background, can the same settings give different answers in both labs?
-The answer depends on how a change of distant setting constrains local responses.
-The [companion](COMPANION.md) gives an example. The [notes](NOTES.md) compare
-the frame-relative assumptions to the published theorem.
+Conway and Kochen conclude from SPIN, TWIN and MIN that in any inertial frame,
+earlier events cannot determine the particle's response to Alice's triple.
+Here Lean checks the finite obstruction and gives a conditional reconstruction
+for Alice. It makes explicit which settings can occur at a common background,
+which forced answers must agree and what the proposed earlier record can distinguish.
+
+The [companion](COMPANION.md) explains why ruling out two local tables
+leaves a question about Alice alone.
+The [proof comparison](NOTES.md#how-this-compares-to-the-published-strong-free-will-theorem)
+tracks the paper's inferences and the assumptions that still need justification.
+We also ask when both answers can vary at the same pair of settings.
 
 ## Main statements
 

@@ -64,4 +64,5 @@ See [static tooling](statics.md) for the checks and [AGENTS.md](AGENTS.md) for t
 ## Formalizations
 
 - [Free will](Ex/FreeWill/README.md) explores what it would take for a decision or an outcome to be up to the person.
-- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md) asks whether earlier information can fix the results of two separated measurements of squared spin.
+- [The Conway–Kochen Free Will Theorem](Ex/FreeWillTheorem/COMPANION.md) asks whether the past can fix
+  a particle's response when two distant experimenters can freely choose what to measure.
