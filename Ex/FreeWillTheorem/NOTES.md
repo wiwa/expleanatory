@@ -12,7 +12,7 @@ Here “free” concerns what earlier information can fix.
 The formalization starts with a finite obstruction to local instruction sheets.
 There are two ways to apply it to earlier information.
 One asks whether both responses could be fixed by local histories and settings.
-The other asks whether Alice's response alone could be fixed in some frame of reference.
+The other asks what can be inferred about each response separately in a given frame of reference.
 Each needs an explicit interpretation of MIN.
 
 ## From SPIN and TWIN to a forbidden coloring
@@ -65,26 +65,69 @@ from a chosen triple containing it, then use agreement to recover the single-ray
 [Cator–Landsman, Theorem 4.2](https://arxiv.org/pdf/1402.1972#page=6) ·
 [Two-triple proof](TwoTriples.lean)
 
-**One functional response.** Fix an attained common background.
-Require that varying the remote setting preserve each *possible* local response at that background.
-This means any admitted run can be matched by a run with the new remote setting
-and the same background, local setting, and local response.
-In particular, changing both settings in succession supplies joint availability.
-Suppose Alice's result is fixed by the background and the two settings.
-Preservation under changing Bob's setting then makes Alice's result a function of her setting alone at this background.
-For a fixed ray, any one of Bob's possible answers can be retained as Alice's setting varies.
-Use TWIN to obtain the forbidden coloring from those retained answers.
-The proof never assumes Bob is deterministic.
-[Proof using conditional possibilities](Support.lean)
+## Can both answers vary at the same settings?
 
-**A weaker condition on independence.** At a fixed background, suppose every matching
-pair of settings occurs. Compare two setting pairs that each force a unique answer on
-the same wing. If its local setting is the same, require those forced answers to agree.
-Alice's determinism would fix an answer on every matching pair. TWIN would then fix
-Bob's answer there, even if his answers off matches are open.
-Comparing the forced values suffices to build both tables.
-Preservation of all possible responses implies this condition.
-[Proof using forced responses](Forced.lean)
+Fix a common background that occurs in some run. Call a lab's answer *forced*
+if every run at that background and pair of settings gives it the same answer.
+We can now ask what changing the other lab's setting has to preserve.
+[Definitions](Cells.lean)
+
+**All possible answers.** Suppose either lab can change to any setting while
+preserving the other lab's setting and answer at the fixed background.
+Then there is a match where both labs report zero on the shared axis in one
+run and one in another. These settings needn't be the ones actually used.
+The proof assigns no probabilities to the two runs.
+
+**One answer per triple suffices.** Lean proves the result from less.
+For each triple, Alice needs one zero position that remains possible against
+every Bob ray in the triple. The position can depend on the triple, and
+different runs can witness it for different Bob rays. On Bob's side, compare
+two matches at the same ray when Alice's setting changes. If both matches
+force Bob's answer, require those answers to agree.
+
+This already supplies a run at every match. If Bob were fixed at each match,
+his forced answers would give a single table consistent with the selected
+Alice positions, which is impossible. So Bob's answer varies at some match,
+and TWIN makes Alice's answer on that axis vary with it.
+
+The stronger condition gives us both ingredients. Changing Alice's setting
+lets us reach each triple. Changing Bob's setting preserves the Alice answer
+we found there across every match. Likewise, preserving Bob's possible answers
+when Alice switches triples makes any two forced Bob answers agree.
+[Proof of both versions](Support.lean)
+
+To see the difference, keep the runs where Bob gets one or Alice's zero is first.
+Alice can always put her zero first. Bob can always get one, so his forced answers
+agree. Yet possible answers can be lost in **both** directions.
+
+* Bob measures ray 1. Alice can put her zero first in the triple (1, 5, 6),
+  giving Bob zero. Switch to (0, 1, 2). Now ray 1 is second, so Bob can't get zero.
+* Keep Alice on (0, 1, 2). She can put her zero second if Bob measures ray 0.
+  Switch Bob to ray 1. That position is now ruled out.
+
+This [example](Countermodels.lean) selects records by their outcomes.
+It tests the logic of the assumptions, leaving open whether such a background
+could be prepared before measurement.
+
+**Only forced answers on both sides.** Suppose every matching setting pair
+is available at the fixed background. At each lab, compare only forced answers
+on matches at the same local setting. Require them to agree.
+If every match forced Alice's answer, each triple would have a common answer
+across its matches. The previous argument would then contradict that very assumption.
+So Alice has at least two possible answers at some match.
+[Proof for Alice](Forced.lean)
+
+Why can't we start with Bob instead? If he reports one on a shared axis,
+Alice still has two places to put her zero. Let Bob always report one and allow
+Alice either position. Every setting pair occurs. No single zero position works
+against every ray in the first triple, since Bob can measure that very ray.
+
+In that example Alice has no forced answers to compare. Now require her to put
+the zero in the third slot whenever Bob isn't measuring that axis. If Bob measures
+either of the first two axes, Alice is forced to give the same answer in both cases.
+If he measures the third, she may put her zero in either of the first two slots.
+Bob still always reports one. Both [countermodels](ConstantBob.lean) satisfy
+SPIN, TWIN and the forced-answer condition. They do not reproduce the full quantum statistics.
 
 ## What the boosts give us
 
@@ -104,15 +147,13 @@ The frame in which someone claims determination can be different from both.
 A second proof uses the same two frame orders to compare only forced answers
 and assumes separately that all matching setting pairs are available.
 
-Suppose Alice's earlier data in some candidate frame determine her answer.
-The proof finds two runs with the same background and both settings in common,
-yet different answers. So **the earlier data must differ too**.
-The settings of those runs needn't be the ones used in the actual run.
-
-Both [frame results](Frames.lean) rule out determination given an extra assumption
-about what counts as earlier data. In the version using all possible responses,
-the background and settings must fix those data across all runs in each candidate frame.
-The version comparing forced answers only requires that agreement at the chosen background.
+With preservation of possibilities, the same two runs work for both particles
+in every candidate frame. If earlier data determine either answer, **those data
+must distinguish the runs**. To exclude determination it suffices that the data
+agree whenever the background is the one under study and the two runs share a matching
+pair of settings. We can test different data and different frames for the two labs.
+The [forced-answer version](Frames.lean) draws the conclusion for Alice alone.
+It too needs agreement of the earlier data only on matches in the frame under test.
 
 If a finite ordered record determines Alice's answer, the two runs must first differ
 at some item in that record. A separate question concerns all such pairs of runs.
@@ -134,18 +175,24 @@ The theorem gives no location or continuous first instant for the new informatio
 
 ## How this compares to the published Strong Free Will Theorem
 
-Conway and Kochen state their conclusion about Alice and begin the proof with
-functional hypotheses for both wings, in possibly different frames.
+Conway and Kochen state their conclusion about Alice, who measures a triple.
+They begin with functional hypotheses for both wings, in possibly different frames.
 Their proof separates the settings from setting-independent data and invokes MIN and TWIN
 to move to local tables. It treats an influencing new bit as part of the response at its onset.
-The paired result here isolates the joint comparison needed when those two tables use different data.
-The one-particle proof compares forced values on matching settings at a fixed background
-and requires no global response function for Bob. The other proof assumes preservation
-of possible local responses conditional on the background.
-[Conway–Kochen, §3 proof and §4 on the onset](https://arxiv.org/pdf/0807.3286#page=5)
+They also discuss how TWIN constrains the freedom of the pair.
+[Conway–Kochen, §§3–4](https://arxiv.org/pdf/0807.3286#page=5) ·
+[Discussion of the pair, §5](https://arxiv.org/pdf/0807.3286#page=8)
 
-**Scope of the formal claim.** Both conditions above are explicit readings of the
-independence used in the one-particle argument.
+The Lean theorem `no_joint_locality` isolates the joint availability needed
+to contradict two functional hypotheses with different earlier data.
+The proof for Alice alone compares forced values at a common background.
+It requires no global response function for Bob. The simultaneous variation result
+uses additional information about which answers remain possible.
+To use that variation against a particular earlier record, we still need to
+establish that the record agrees across the relevant runs.
+
+**Scope of the formal claim.** The setting comparisons here are explicit readings
+of the independence used in the one-particle argument.
 Conway and Kochen's appendix gives a functional reading of MIN in the presence
 of the functional hypothesis. Even using the weaker condition, we must say why that
 reading applies to cells at the specified common background where Bob's value is

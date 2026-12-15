@@ -5,84 +5,63 @@ public import Ex.FreeWillTheorem.Support
 /-!
 # Independence only where a response is forced
 
-The functional reading of MIN needs comparisons of assigned values.
-Even without a global function for Bob, TWIN forces a value within each
-matching cell if Alice has a function on those cells.
-One can therefore require locality only between two cells which already
-force their local response. We state that condition at fixed background.
+Suppose the only comparison we can make across remote settings is between
+two already forced answers. If Alice were fixed on every match, those
+comparisons would give a common Alice answer for each triple. This would
+force both labs to have variable answers at some match, contradicting
+the assumption about Alice.
 
 ## Main statements
 
-* `no_alice_with_forced_agreement` excludes Alice's response function under
-  the restricted condition and joint coverage of matching cells.
-* `forced_agreement_of_preservation` derives that condition from preservation
-  of possible responses.
+* `alice_varies_on_a_match` finds two different Alice answers at the same
+  matching settings. Bob can be [constant throughout](ConstantBob.lean).
+* `no_alice_with_forced_agreement` excludes a response function for Alice.
 -/
 
 namespace Ex.FreeWillTheorem.Experiment
 
-variable {Run H D S : Type*}
+variable {Run H : Type*}
 
-/-- The indicated result is fixed on the setting cell of the representative
-run. The independence premise separately requires that this run occur at `h`. -/
-@[expose] public def FixedOnCell (e : Experiment Run) (bg : Run → H) (h : H)
-    (out : Run → D) (r : Run) : Prop :=
-  ∀ s, bg s = h → e.context r = e.context s → e.ray r = e.ray s → out r = out s
+/-- Compare two matches only when each forces a unique response on the
+side in question. Coverage is a separate premise. -/
+public theorem alice_varies_on_a_match (e : Experiment Run) (bg : Run → H)
+    (h : H) (twin : e.Twin) (coverage : e.CoversMatches bg h)
+    (locA : e.LocalOnForcedMatches bg h e.alice e.context)
+    (locB : e.LocalOnForcedMatches bg h e.bob e.ray) :
+    ∃ r s, e.SameMatchAt bg h r s ∧ e.alice r ≠ e.alice s := by
+  by_contra! fixed
+  have fixedA (r : Run) (hr : bg r = h) (hit : Incident (e.context r) (e.ray r)) :
+      e.FixedOnCell bg h e.alice r :=
+    fun s hs ctx ray => fixed r s ⟨hr, hs, ctx, ray, hit⟩
+  have common : e.CommonAliceAnswer bg h := by
+    intro ctx
+    obtain ⟨w, hit⟩ := context_has_match ctx
+    obtain ⟨r, hc, hw, hr⟩ := coverage ctx w hit
+    refine ⟨e.alice r, fun v matchV => ?_⟩
+    obtain ⟨s, sc, sv, hs⟩ := coverage ctx v matchV
+    have hitR : Incident (e.context r) (e.ray r) := by rwa [hc, hw]
+    have hitS : Incident (e.context s) (e.ray s) := by rwa [sc, sv]
+    exact ⟨s, hs, sc, sv, locA s r hs hr (sc.trans hc.symm) hitS hitR
+      (fixedA s hs hitS) (fixedA r hr hitR)⟩
+  obtain ⟨r, s, same, diffA, _⟩ := e.both_vary_of_common_answer bg h twin common locB
+  exact diffA (fixed r s same)
 
-/-- Every matching pair of settings occurs at the specified background. -/
-@[expose] public def CoversMatches (e : Experiment Run) (bg : Run → H) (h : H) : Prop :=
-  ∀ ctx w, Incident ctx w → ∃ r, e.context r = ctx ∧ e.ray r = w ∧ bg r = h
-
-/-- Across two nonempty cells where the result is fixed, changing only the
-remote setting cannot change the forced result. -/
-@[expose] public def LocalWhenForced (e : Experiment Run) (bg : Run → H) (h : H)
-    (out : Run → D) (localSetting : Run → S) : Prop :=
-  ∀ r s, bg r = h → bg s = h → localSetting r = localSetting s →
-    e.FixedOnCell bg h out r → e.FixedOnCell bg h out s → out r = out s
-
-/-- TWIN propagates Alice's fixed output to Bob in each matching cell.
-Locality of forced outputs on those cells gives the two prohibited tables.
-Bob need not be determined off matches. The proof uses locality only on matches. -/
+/-- Variation at one match rules out determination even if a proposed rule for
+Alice may use Bob's setting. -/
 public theorem no_alice_with_forced_agreement (e : Experiment Run) (bg : Run → H)
     (h : H) (twin : e.Twin) (coverage : e.CoversMatches bg h)
     (locA : e.LocalWhenForced bg h e.alice e.context)
     (locB : e.LocalWhenForced bg h e.bob e.ray) : ¬ e.AliceFixedAt bg h := by
-  intro fixed
-  let MatchRun := {r : Run // bg r = h ∧ Incident (e.context r) (e.ray r)}
-  let restricted : Experiment MatchRun :=
-    ⟨fun r => e.context r.val, fun r => e.ray r.val,
-      fun r => e.alice r.val, fun r => e.bob r.val⟩
-  have fixA (r : MatchRun) : e.FixedOnCell bg h e.alice r.val :=
-    fun s hs => fixed r.val s r.property.1 hs
-  have fixB (r : MatchRun) : e.FixedOnCell bg h e.bob r.val := by
-    intro s hs ctx ray
-    obtain ⟨i, matchI⟩ := r.property.2
-    have matchS : slot (e.context s) i = some (e.ray s) := by
-      rw [← ctx, ← ray]
-      exact matchI
-    rw [twin r.val i matchI, twin s i matchS, fixA r s hs ctx ray]
-  apply restricted.no_joint_locality (fun _ => ()) (fun _ => ()) () () (fun r => twin r.val)
-  · intro ctx w incident
-    obtain ⟨r, hc, hw, hr⟩ := coverage ctx w incident
-    exact ⟨⟨r, hr, by rwa [hc, hw]⟩, hc, hw, rfl, rfl⟩
-  exact ⟨fun {r s} same => locA r.val s.val r.property.1 s.property.1
-      (congrArg Prod.fst same) (fixA r) (fixA s),
-    fun {r s} same => locB r.val s.val r.property.1 s.property.1
-      (congrArg Prod.fst same) (fixB r) (fixB s)⟩
+  obtain ⟨r, s, ⟨rh, sh, ctxEq, rayEq, _⟩, diffA⟩ :=
+    e.alice_varies_on_a_match bg h twin coverage locA.on_matches locB.on_matches
+  exact fun fixed => diffA (fixed r s rh sh ctxEq rayEq)
 
-/-- Preservation of possible responses implies that forced values must agree.
-The comparison of forced values itself imposes no constraint between two
-cells whose outcomes are both left open. -/
-public theorem forced_agreement_of_preservation (e : Experiment Run) (bg : Run → H)
-    (h : H) (moveA : e.CanChangeAlice bg h) (moveB : e.CanChangeBob bg h) :
-    e.LocalWhenForced bg h e.alice e.context ∧ e.LocalWhenForced bg h e.bob e.ray := by
-  constructor
-  · intro r s hr _ localEq _ fixedS
-    obtain ⟨t, ht, ctx, ray, a⟩ := moveB r hr (e.ray s)
-    exact ((fixedS t ht (ctx.trans localEq).symm ray.symm).trans a).symm
-  · intro r s hr _ localEq _ fixedS
-    obtain ⟨t, ht, ctx, ray, b⟩ := moveA r hr (e.context s)
-    exact ((fixedS t ht ctx.symm (ray.trans localEq).symm).trans b).symm
+/--
+info: 'Ex.FreeWillTheorem.Experiment.alice_varies_on_a_match' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms alice_varies_on_a_match
 
 /--
 info: 'Ex.FreeWillTheorem.Experiment.no_alice_with_forced_agreement'
@@ -91,12 +70,5 @@ depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms no_alice_with_forced_agreement
-
-/--
-info: 'Ex.FreeWillTheorem.Experiment.forced_agreement_of_preservation'
-does not depend on any axioms
--/
-#guard_msgs (whitespace := lax) in
-#print axioms forced_agreement_of_preservation
 
 end Ex.FreeWillTheorem.Experiment

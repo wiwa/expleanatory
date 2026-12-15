@@ -16,7 +16,7 @@ Bob has no setting for the completion slot in the matching rules.
 
 * `setting_counts` checks the numbers of settings.
 * `pair_covered` and `triad_covered` connect the menu to the coloring certificate.
-* `ray_has_match` ensures there is a matching Alice setting for each Bob setting.
+* `ray_has_match` and `context_has_match` show every setting participates in a match.
 -/
 
 @[expose] public section
@@ -91,6 +91,18 @@ theorem match_unique :
 theorem ray_has_match : ∀ w, ∃ ctx, Incident ctx w := by
   unfold Incident
   decide +kernel
+
+/-- Even a triple with a completion axis can be sampled on a match. -/
+theorem context_has_match : ∀ ctx, ∃ w, Incident ctx w := by
+  unfold Incident
+  decide +kernel
+
+/--
+info: 'Ex.FreeWillTheorem.context_has_match' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms context_has_match
 
 /--
 info: 'Ex.FreeWillTheorem.setting_counts'

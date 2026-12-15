@@ -15,11 +15,17 @@ Pooling over both data also leaves both local response supports unchanged as
 the remote setting varies. Conditioning on Alice's zero index breaks that
 invariance for Bob.
 
+Finally keep just the runs where Bob gets one or Alice puts her zero first.
+One Alice answer survives every change of Bob's setting, but neither lab
+retains all its possible answers when the other lab changes settings.
+
 ## Main statements
 
 * `separate_availability_without_joint` gives the separate and joint verdicts.
 * `pooled_support_does_not_fix_the_conditional_support` compares the two
   backgrounds while retaining SPIN and TWIN throughout.
+* `common_without_preservation` separates having one common Alice answer
+  and agreement of Bob's forced answers from preserving all possible answers.
 -/
 
 namespace Ex.FreeWillTheorem.Countermodels
@@ -117,6 +123,69 @@ depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms twin
+
+/-- Select a background by a condition on the two answers. This is an
+example about possible records. It makes no claim that this information
+is available before measurement. -/
+@[expose] public def oneOrFirst (r : Run) : Prop :=
+  experiment.bob r = false ∨ experiment.alice r = 0
+
+/-- At the selected background, Alice can always put her zero first. Bob
+can always get one, so any forced Bob values agree. The settings that
+break preservation in both directions are themselves matches. -/
+public theorem common_without_preservation :
+    experiment.CommonAliceAnswer oneOrFirst True ∧
+      experiment.LocalWhenForced oneOrFirst True experiment.bob experiment.ray ∧
+      ¬ experiment.CanChangeAlice oneOrFirst True ∧ ¬ experiment.CanChangeBob oneOrFirst True := by
+  have forced (r : Run) (fixed : experiment.FixedOnCell oneOrFirst True experiment.bob r) :
+      experiment.bob r = false := by
+    obtain ⟨s, sc, sw, sb⟩ := can_set_bob (experiment.context r) (experiment.ray r) false
+    exact (fixed s (eq_true (.inl sb)) sc.symm sw.symm).trans sb
+  -- Ray 1 occurs second in (0,1,2) and first in (1,5,6).
+  let first : Context := .inl ⟨0, by decide⟩
+  let fifth : Context := .inl ⟨4, by decide⟩
+  have atSecond (r : Run) (hr : oneOrFirst r = True)
+      (hc : experiment.context r = first) (hw : experiment.ray r = 1) :
+      experiment.alice r ≠ 1 ∧ experiment.bob r = false := by
+    have hit : slot (experiment.context r) 1 = some (experiment.ray r) := by
+      rw [hc, hw]
+      decide +kernel
+    have answer := twin r 1 hit
+    have ne : experiment.alice r ≠ 1 := by
+      intro ha
+      rcases of_eq_true hr with hb | ha'
+      · rw [hb, ha] at answer
+        contradiction
+      · exact (by decide : (1 : ZeroSlot) ≠ 0) (ha.symm.trans ha')
+    exact ⟨ne, by simp [answer, isZero, Ne.symm ne]⟩
+  refine ⟨?_, fun r s _ _ _ fr fs => (forced r fr).trans (forced s fs).symm, ?_, ?_⟩
+  · intro ctx
+    refine ⟨0, fun w _ => ?_⟩
+    obtain ⟨r, hc, hw, ha⟩ := can_set_alice ctx w 0
+    exact ⟨r, eq_true (.inr ha), hc, hw, ha⟩
+  · intro move
+    obtain ⟨r, hc, hw, ha⟩ := can_set_alice fifth 1 0
+    have hit : slot (experiment.context r) 0 = some (experiment.ray r) := by
+      rw [hc, hw]
+      decide +kernel
+    have hb : experiment.bob r = true := by rw [twin r 0 hit, ha]; rfl
+    obtain ⟨s, hs, sc, sw, sb⟩ := move r (eq_true (.inr ha)) first
+    exact Bool.false_ne_true ((atSecond s hs sc (sw.trans hw)).2.symm.trans (sb.trans hb))
+  · intro move
+    obtain ⟨r, hc, hw, ha⟩ := can_set_alice first 0 1
+    have hit : slot (experiment.context r) 0 = some (experiment.ray r) := by
+      rw [hc, hw]
+      decide +kernel
+    have hb : experiment.bob r = false := by rw [twin r 0 hit, ha]; rfl
+    obtain ⟨s, hs, sc, sw, sa⟩ := move r (eq_true (.inl hb)) 1
+    exact (atSecond s hs (sc.trans hc) sw).1 (sa.trans ha)
+
+/--
+info: 'Ex.FreeWillTheorem.Countermodels.common_without_preservation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms common_without_preservation
 
 /--
 info: 'Ex.FreeWillTheorem.Countermodels.separate_availability_without_joint'
