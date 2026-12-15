@@ -7,23 +7,22 @@ public import Ex.FreeWill.ActionModel
 
 The actual coin is left alone. An agent who tosses it can get heads or tails.
 The model assigns both outcomes to the same action and makes no assumption about their probabilities.
+In a second menu the agent also has a way to guarantee heads.
 
 ## Main statements
 
-[The conjunction test](Main.lean) proves `untossed_coin_guarantee_counterexample`
-and `untossed_coin_possibility_premises_fail` for this menu.
+[The transfer tests](Main.lean) compare `untossed_coin_beta_counterexample`
+with `adding_heads_restores_beta`. The actual action and outcome stay the same.
 -/
 
 @[expose] public section
 
 namespace Ex.FreeWill.Transfer
 
-/-- The two actions available in the untossed-coin example. -/
 inductive CoinAction where
   | leave
   | toss
 
-/-- The three outcomes of the untossed-coin example. -/
 inductive CoinOutcome where
   | untossed
   | heads
@@ -42,10 +41,29 @@ def untossedCoin : Menu CoinAction CoinOutcome where
   actualOutcome := .untossed
   actualPossible := rfl
 
-/-- The outcome is one in which the coin does not land heads. -/
+/-- The extra action changes what the agent can guarantee without introducing
+any new outcomes or removing the ordinary toss. -/
+inductive ExtendedCoinAction where
+  | ordinary (action : CoinAction)
+  | forceHeads
+
+def coinWithHeads : Menu ExtendedCoinAction CoinOutcome where
+  possible
+    | .ordinary a, o => untossedCoin.possible a o
+    | .forceHeads, o => o = .heads
+  hasOutcome
+    | .ordinary a => untossedCoin.hasOutcome a
+    | .forceHeads => ⟨.heads, rfl⟩
+  actualAction := .ordinary .leave
+  actualOutcome := .untossed
+  actualPossible := rfl
+
+/-- True both when the coin stays put and when a toss gives tails. -/
 def NotHeads (outcome : CoinOutcome) : Prop := outcome ≠ .heads
 
-/-- The outcome is one in which the coin does not land tails. -/
 def NotTails (outcome : CoinOutcome) : Prop := outcome ≠ .tails
+
+/-- In this three-outcome model, this holds exactly when the coin stays untossed. -/
+def NeitherFace (outcome : CoinOutcome) : Prop := NotHeads outcome ∧ NotTails outcome
 
 end Ex.FreeWill.Transfer

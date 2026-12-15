@@ -11,8 +11,8 @@ Combining either reading with actual truth gives two readings of “no choice ab
 ## Main statements
 
 [Control](Control/Main.lean) uses `lottery_differs_from_selection_in_guarantees`
-to separate the readings. [Transfer](Transfer/Main.lean) tests their consequences
-for conjunction in `untossed_coin_guarantee_counterexample`.
+to separate the readings. [Transfer](Transfer/Main.lean) asks when “no choice”
+carries through an implication in `beta_by_guarantee_iff` and `beta_by_possibility`.
 -/
 
 @[expose] public section

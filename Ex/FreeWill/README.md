@@ -41,5 +41,5 @@ Compare a [lottery and a switch](Control/COMPANION.md) that can both order tea o
 Changing a [verdict](Deliberation/COMPANION.md) can raise the odds of coffee without guaranteeing it.
 Even a perfect record of how the verdict reached the switch can leave us unsure
 [who supplied it](Bypass/COMPANION.md).
-The [untossed coin](Transfer/COMPANION.md) tests two meanings of having “no choice”
-about an outcome.
+If you have no choice about two facts, can you still do something that guarantees
+one of them is false? Try the [untossed coin](Transfer/COMPANION.md).
